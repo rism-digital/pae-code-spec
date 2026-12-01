@@ -608,25 +608,46 @@
             For neume notation, the time signature MUST NOT be encoded.
         </p>
         <p>
-            <abbr title="Common Western Music Notation">CWMN</abbr> time signatures are expressed as one number
-            above another. These numbers are separated by a <code>/</code> character. The <code>c</code>
-            ("common") and <code>c/</code> ("alla breve") characters MAY be used.
+            A numeric indication MUST consist of either one positive integer, such as <code>3</code>, or two
+            positive integers separated by a <code>/</code>, such as <code>3/2</code>, <code>6/8</code>, or
+            <code>4/4</code>.
         </p>
         <p>
-            <abbr title="Common Western Music Notation">CWMN</abbr> time signatures that indicate alternating
-            <a data-lt="Measure">measures</a> are indicated by transcribing both, separated by a vertical bar
-            <code>|</code> character.
+            In CWMN, the signs <code>c</code> ("common") and <code>c/</code> ("alla breve") MAY be used.
+            Signs based on <code>o</code> and dotted signs such as <code>c.</code> and <code>c./</code>
+            MUST NOT be used in CWMN.
         </p>
         <p>
             For mensuration signs, the <code>c</code> and <code>o</code> characters indicate imperfect and perfect
-            tempus, respectively. A <code>/</code> character can follow the <em>tempus</em> character to
-            indicate diminution. The <code>.</code> character indicates "major" prolation; omitting <code>.</code>
-            indicates "minor" prolation.
+            tempus, respectively. The <code>.</code> character indicates major prolation; omitting it indicates
+            minor prolation. The <code>/</code> character in the sign indicates the cut form of <code>c</code>
+            or <code>o</code>, signifying diminution. It is distinct from the <code>/</code> between two
+            integers in a numeric indication. The characters MUST appear in this order: <code>c</code> or
+            <code>o</code>, an optional <code>.</code>, an optional cut marker <code>/</code>, and an optional
+            numeric indication, with no spaces between them.
         </p>
         <p>
-            A mensuration sign can include a numerical component as a proportion or augmentation,
-            indicating <em>modus cum tempore</em>. These numerals MUST be either a <code>3</code> or <code>2</code>.
-            These numbers MAY be combined, but MUST be separated by a <code>/</code>.
+            A numeric indication MAY stand alone in CWMN and mensural notation. It MAY also follow
+            <code>c</code> or <code>c/</code> in CWMN, or a mensuration sign in mensural notation, without a
+            separator. In <code>c/3/2</code>, the first slash is part of the sign and the second separates the
+            two integers of the numeric indication.
+        </p>
+        <p>
+            In CWMN, the slashed numerals <code>2/</code> and <code>3/</code> MAY stand alone or follow
+            <code>c</code> or <code>c/</code> without a separator. In <code>c2/</code> the slash belongs to
+            the numeral; in <code>c/2/</code> the first slash belongs to the sign and the second to the
+            numeral. Slashed numerals MUST NOT be used in mensural notation.
+        </p>
+        <p>
+            An alternating time signature MUST consist of two or more complete CWMN time signatures separated by
+            <code>|</code>. The entries are applied in order and the sequence repeats. The separator MUST NOT appear
+            at either end of the sequence or twice in succession. Mensural notation MUST NOT use alternating
+            time signatures.
+        </p>
+        <p>
+            The same time signature syntax applies to the initial time signature and to
+            <a href="#changes-to-staff-definitions">inline time signature changes</a>. The time signature value
+            MUST NOT contain spaces.
         </p>
         <aside class="example" title="Encoding Time Signatures and Mensuration Signs">
             <table class="simple" style="width: 100%">
@@ -669,6 +690,21 @@
                     <td class="notation-result">
                     </td>
                     <td></td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "3",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Standalone numeral in CWMN.</td>
                 </tr>
                 <tr class="notation-example">
                     <td class="notation-code">
@@ -748,7 +784,7 @@
                     </td>
                     <td class="notation-result">
                     </td>
-                    <td>Perfect <em>tempus</em> with modus cum tempore</td>
+                    <td>Imperfect <em>tempus</em> with modus cum tempore</td>
                 </tr>
                 <tr class="notation-example">
                     <td class="notation-code">
@@ -787,19 +823,91 @@
                         <script type="application/json">
                             {
                                 "clef": "G-2",
-                                "timesig": "3/4|4/4",
+                                "timesig": "c6/8",
                                 "data": "",
                                 "version": "pe2"
                             }
                         </script>
-                        <code>3/4|4/4</code>
+                        <code>c6/8</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Common-time sign followed by the numeric indication 6/8.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "c2/",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>c2/</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Common-time sign followed by a slashed 2.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "3/2",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3/2</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Standalone proportion in mensural notation.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "c/3/2",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>c/3/2</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Cut C followed by the numeric indication 3/2.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "o./4/3",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>o./4/3</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Perfect <em>tempus</em> with major prolation and diminution, followed by 4/3.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "3/4|4/4|2/4",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3/4|4/4|2/4</code>
                     </td>
                     <td class="notation-result">
                     </td>
-                    <td>
-                        Alternating 3/4 and 4/4 measures. <br />
-                        <i>Not currently supported by Verovio</i>
-                    </td>
+                    <td>A repeating sequence of 3/4, 4/4, and 2/4 measures.</td>
                 </tr>
                 </tbody>
             </table>
