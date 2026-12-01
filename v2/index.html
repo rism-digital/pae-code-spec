@@ -3339,13 +3339,13 @@
             Mensural notations.
         </li>
         <li id="feature-measure-rest-boundary">
-            Measure rests are available for <abbr title="Common Western Music Notation">CWMN</abbr>, but the
-            examples show beginning-of-line measure rests while the prose says measure rests must be preceded
-            and followed by bar lines.
+            A <a href="#measure-rests">measure rest</a> requires a following bar line. It also requires a preceding
+            bar line unless it is the first logical unit in the encoding.
         </li>
         <li id="feature-repeat-groups">
-            Repeat groups are available, but their permitted contents and measure-boundary requirements are
-            under-specified.
+            A <a href="#repeat-group">repeat group</a> cannot contain a bar line, measure rest, measure repeat,
+            staff definition change, or another repeat group. The repeated figure and all its repetitions occur
+            within the same measure.
         </li>
         <li id="feature-measure-repeats-discouraged">
             Measure repeats are syntactically available, but the specification discourages their use with Mensural
