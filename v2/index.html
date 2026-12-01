@@ -1185,7 +1185,8 @@
                                     {
                                         "clef": "G-2",
                                         "timesig": "3/2",
-                                        "data": "'8.68{AB''C}{DEF}"
+                                        "data": "'8.68{AB''C}{DEF}",
+                                        "version": "pe2"
                                     }
                                 </script>
                                 <code>'8.68{AB''C}{DEF}</code>
@@ -1201,7 +1202,8 @@
                                     {
                                         "clef": "G-2",
                                         "timesig": "3/2",
-                                        "data": "'8.68(AB''C)(DEF)"
+                                        "data": "'8.68(AB''C)(DEF)",
+                                        "version": "pe2"
                                     }
                                 </script>
                                 <code>'8.68(AB''C)(DEF)</code>
@@ -1837,7 +1839,9 @@
                     to never show any tuplet labels.
                 </p>
                 <p>
-                    Below is an annotated view of the tuplet structure and the equivalent rendering.
+                    The diagram shows the parts of the tuplet encoding. Verovio does not currently support
+                    an explicit total duration, so the preview uses <code>(6ABC;3)</code>, which Verovio
+                    renders as a sixteenth-note triplet occupying an eighth note.
                 </p>
                 <pre>
                     (8;6ABC;3)
@@ -1852,7 +1856,8 @@
                             {
                                 "clef": "G-2",
                                 "timesig": "c",
-                                "data": "(4;'4D8E;3)/"
+                                "data": "(6ABC;3)",
+                                "version": "pe2"
                             }
                         </script>
                     </div>
@@ -1869,35 +1874,15 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr class="notation-example">
-                        <td class="notation-code">
-                            <script type="application/json">
-                                {
-                                    "clef": "G-2",
-                                    "timesig": "c",
-                                    "data": "4('6DEFGA;5)",
-                                    "version": "pe2"
-                                }
-                            </script>
-                            <code>(4;'6DEFGA;5)</code>
-                        </td>
-                        <td class="notation-result"></td>
-                        <td>Quintuplet, 5 16th notes, in the space of a quarter note</td>
+                    <tr>
+                        <td><code>(4;'6DEFGA;5)</code></td>
+                        <td><i>Not currently supported by Verovio</i></td>
+                        <td>Five sixteenth notes in the space of a quarter note</td>
                     </tr>
-                    <tr class="notation-example">
-                        <td class="notation-code">
-                            <script type="application/json">
-                                {
-                                    "clef": "G-2",
-                                    "timesig": "c",
-                                    "data": "8({'3DEFGA};5)",
-                                    "version": "pe2"
-                                }
-                            </script>
-                            <code>(8;{'3DEFGA};5)</code>
-                        </td>
-                        <td class="notation-result"></td>
-                        <td>Quintuplet, 5 32nd notes, in the space of an eighth note, with beamed notes</td>
+                    <tr>
+                        <td><code>(8;{'3DEFGA};5)</code></td>
+                        <td><i>Not currently supported by Verovio</i></td>
+                        <td>Five beamed thirty-second notes in the space of an eighth note</td>
                     </tr>
                     </tbody>
                 </table>
@@ -2627,12 +2612,12 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "timesig": "3/2",
-                                    "data": "'4ABAG/i/i/",
+                                    "timesig": "2/4",
+                                    "data": "!'8{AB}!f/i/",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>!8{AB}!f/i/i</code>
+                            <code>!'8{AB}!f/i/</code>
                         </td>
                         <td class="notation-result"></td>
                         <td>Repeat the figure, then repeat the measure.</td>
@@ -2675,8 +2660,8 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "timesig": "3/2",
-                                    "data": "'8.68{AB''C}{DEF}",
+                                    "timesig": "4/4",
+                                    "data": "'4ABAG/i/i/",
                                     "version": "pe2"
                                 }
                             </script>
