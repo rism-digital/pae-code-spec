@@ -880,11 +880,10 @@
             time signature, from the music notation that follows the change.
         </p>
         <p id="implied-duration-octave">
-            To aid in writing succinct incipits, <a href="#durations">duration</a> and <a href="#octaves">octave</a>
-            values do not need to be stated on every note. Where a duration or octave value is omitted, the most
-            recently stated value of the same type is used. If no value of that type has been stated anywhere in the
-            encoding, the default value for that type is used. See the sections on <a href="#durations">duration</a>
-            and <a href="#octaves">octave</a> for the default values.
+            An implied duration or octave is the value used when that property is omitted. Unless a more specific
+            value applies, use the most recently stated value of the same type. If none has been stated yet, use the
+            initial default. See <a href="#durations">Durations</a> and <a href="#octaves">Octaves</a> for the
+            initial defaults.
         </p>
     </section>
     <section id="notes-and-rests">
@@ -1067,8 +1066,8 @@
                 specified duration is used for all following notes or rests.
             </p>
             <p>
-                An <a>encoding</a> MAY omit all duration indications. If no duration is supplied on any note or rest,
-                all notes or rests have an implied duration value of <code>4</code> (quarter / crochet / semiminim).
+                An <a>encoding</a> MAY omit all duration indications. In CWMN and mensural notation, the initial
+                default duration is <code>4</code> (quarter note and semiminim, respectively).
             </p>
             <p>
                 Duration values MUST be interpreted differently if the encoding is in
@@ -1280,8 +1279,8 @@
                 octave indication is used for all following notes until a new octave is indicated.
             </p>
             <p>
-                An <a>encoding</a> MAY omit all octave indications. If no octave is supplied on any note, all notes are
-                assumed to be in octave C4.
+                An <a>encoding</a> MAY omit all octave indications. The initial default octave is <code>'</code>
+                (C4 through B4).
             </p>
             <aside class="example" title="Encoding Octaves">
                 <table class="simple" style="width: 100%;">
@@ -1492,8 +1491,9 @@
             <p>
                 Single rests are indicated by a hyphen/minus character <code>-</code>. This character
                 MAY be preceded by a <a href="#durations">duration</a> value giving the musical duration of the rest.
-                If the duration is omitted, the last specified duration is used. If no duration is supplied in the
-                <a>encoding</a> a default duration of <code>4</code> is assumed.
+                In CWMN and mensural notation, if the duration is omitted, the rest uses the last specified
+                duration. If none has been specified yet, the rest uses the initial default duration of
+                <code>4</code>.
             </p>
             <p>
                 A <a>fermata</a> MAY be added to a rest. When provided, it MUST immediately follow the <code>-</code>.
@@ -1921,8 +1921,7 @@
                chord.
             </p>
             <p>
-                If the chord duration is omitted, the last specified duration is used. If no duration is
-                supplied in the <a>encoding</a>, a default duration of <code>4</code> is assumed.
+                If the chord duration is omitted, the rules for implied <a href="#durations">durations</a> apply.
             </p>
             <p>
                 A chord MAY be followed by the modifier characters <code>t</code> and <code>p</code>
