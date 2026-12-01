@@ -1839,9 +1839,7 @@
                     to never show any tuplet labels.
                 </p>
                 <p>
-                    The diagram shows the parts of the tuplet encoding. Verovio does not currently support
-                    an explicit total duration, so the preview uses <code>(6ABC;3)</code>, which Verovio
-                    renders as a sixteenth-note triplet occupying an eighth note.
+                    The diagram labels the parts of the tuplet encoding shown in the example below.
                 </p>
                 <pre>
                     (8;6ABC;3)
@@ -1856,7 +1854,7 @@
                             {
                                 "clef": "G-2",
                                 "timesig": "c",
-                                "data": "(6ABC;3)",
+                                "data": "(8;6ABC;3)",
                                 "version": "pe2"
                             }
                         </script>
@@ -1874,14 +1872,34 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td><code>(4;'6DEFGA;5)</code></td>
-                        <td><i>Not currently supported by Verovio</i></td>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "c",
+                                    "data": "(4;'6DEFGA;5)",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>(4;'6DEFGA;5)</code>
+                        </td>
+                        <td class="notation-result"></td>
                         <td>Five sixteenth notes in the space of a quarter note</td>
                     </tr>
-                    <tr>
-                        <td><code>(8;{'3DEFGA};5)</code></td>
-                        <td><i>Not currently supported by Verovio</i></td>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "c",
+                                    "data": "(8;{'3DEFGA};5)",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>(8;{'3DEFGA};5)</code>
+                        </td>
+                        <td class="notation-result"></td>
                         <td>Five beamed thirty-second notes in the space of an eighth note</td>
                     </tr>
                     </tbody>
