@@ -1503,29 +1503,21 @@
                 Accidentals MUST be interpreted by their written value, and MUST NOT be interpreted relative
                 to a preceding accidental.
             </p>
-            <aside class="note">
-                <p>
-                    Specifying a flat accidental on a note that is previously sharpened by an
-                    accidental would have the effect of lowering the <a>sounding pitch</a> by a whole tone,
-                    not a semitone.
-                </p>
-            </aside>
             <p>
-                Where a note in a <a href="#key-signature">key signature</a> is altered by use of an
-                accidental directly before the note, the <a>written pitch</a> and
-                <a>sounding pitch</a> of the note are those indicated by the accidental.
+                An accidental specified directly before a note name takes precedence over the
+                <a href="#key-signature">key signature</a>.
             </p>
             <p>
-                A note cannot be altered by the same accidental more than once within the same measure.
+                In CWMN, if a note has no explicit accidental, it inherits the last accidental specified for
+                the same note name and octave in the same measure. If there is no such accidental, the note
+                follows the key signature or, if there is no key signature, uses its natural pitch. An accidental
+                MAY be restated on any note.
             </p>
-            <aside class="note">
-                <p>
-                    Accidentals in Plaine and Easie follow the established convention in music notation writing that
-                    alterations to a note within a measure do not require the accidental to be restated. This is also
-                    reflected in the encoding, where notes are not required to restate the accidental for subsequent
-                    notes in a measure with the same note name.
-                </p>
-            </aside>
+            <p>
+                In mensural and neume notation, accidentals do not carry over to later notes. An accidental
+                MUST be specified on each note whose pitch differs from the pitch indicated by the key signature
+                or, if there is no key signature, from the natural pitch of the note.
+            </p>
         </section>
         <section id="single-rests">
             <h4>Rests</h4>
