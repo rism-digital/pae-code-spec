@@ -808,7 +808,6 @@
 </section>
 <section id="musical-notation">
     <h2>Musical Notation</h2>
-    <div class="issue" data-number="97"></div>
     <section id="structure">
         <h3>Structure</h3>
         <p>
@@ -845,19 +844,19 @@
                     <td>When specified, MUST precede all other characters.</td>
                 </tr>
                 <tr>
-                    <td>Octave</td>
-                    <td><code>[,']{0,4}</code></td>
+                    <td><a href="#octaves">Octave</a></td>
+                    <td><code>'{1,4}</code> or <code>,{1,3}</code></td>
                     <td>Optional</td>
                     <td rowspan="2">Duration and octave MAY occur in either order</td>
                 </tr>
                 <tr>
-                    <td>Duration / Duration Dot</td>
-                    <td><code>[0-9](.{0,4})</code></td>
+                    <td><a href="#durations">Duration / Duration Dot</a></td>
+                    <td><code>[0-9][.]{0,4}</code></td>
                     <td>Optional</td>
                 </tr>
                 <tr>
-                    <td>Accidental</td>
-                    <td><code>[xbn]</code></td>
+                    <td><a href="#accidentals">Accidental</a></td>
+                    <td><code>x</code>, <code>xx</code>, <code>b</code>, <code>bb</code>, or <code>n</code></td>
                     <td>Optional</td>
                     <td></td>
                 </tr>
