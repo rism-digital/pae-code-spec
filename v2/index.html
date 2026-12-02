@@ -2625,21 +2625,24 @@
         <section id="repeat-group">
             <h4>Repeat group</h4>
             <p>
-                A repeat group encodes a figure that is repeated within a single measure.
+                A repeat group provides a method of repeating a musical figure one or more times.
+            </p>
+            <p>
+                To encode a repeat group, mark the beginning and end of the repeated figure with an
+                exclamation mark character <code>!</code>. At least one lower-case character <code>f</code>
+                MUST immediately follow the closing <code>!</code>. Each consecutive <code>f</code> adds one
+                repetition of the figure. The first character other than <code>f</code> ends the repeat group.
+                A later <code>f</code> MUST NOT resume that group.
             </p>
             <p>
                 A repeat group MUST NOT contain a bar line, measure rest, measure repeat, staff definition
                 change, or another repeat group.
             </p>
             <p>
-                To encode a repeat group, mark the beginning and end of the repeated figure with an
-                exclamation mark character <code>!</code>. At least one lower-case character <code>f</code>
-                MUST immediately follow the closing <code>!</code>. The number of <code>f</code> characters
-                indicates the number of times the figure is repeated.
-            </p>
-            <p>
-                The repeated figure and all of its repetitions MUST occur within the same measure. However,
-                a repeat group MAY be combined with a <a href="#measure-repeat">measure repeat</a>.
+                In CWMN, the repeated figure and all of its repetitions MUST occur within the same measure.
+                A repeat group MAY itself be repeated with a <a href="#measure-repeat">measure repeat</a>.
+                In an encoding that does not use bar-lines (e.g., mensural or neume notation), the group ends at
+                the first character other than <code>f</code> after the repeat markers.
             </p>
             <aside class="example" title="Encoding Repeated Figures">
                 <table class="simple" style="width: 100%">
@@ -2679,7 +2682,35 @@
                             <code>!8{AB}!f/i/i/</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Repeat the figure, then repeat the measure twice.</td>
+                        <td>Repeat the figure, then repeat the entire measure twice.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C*3",
+                                    "data": "!2CD!ffE",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>!2CD!ffE</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Mensural notation: repeat C–D twice, then continue with E outside the group.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C:3",
+                                    "data": "!CuDE!fF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>!CuDE!fF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Neume notation: repeat the C–D ligature and E once, then continue with F outside the group.</td>
                     </tr>
                     </tbody>
                 </table>
@@ -3334,9 +3365,9 @@
             </tr>
             <tr>
                 <td>Repeat groups</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
             </tr>
             <tr>
                 <td>Measure repeats</td>
@@ -3380,9 +3411,8 @@
             Mensural notations.
         </li>
         <li id="feature-repeat-groups">
-            A <a href="#repeat-group">repeat group</a> cannot contain a bar line, measure rest, measure repeat,
-            staff definition change, or another repeat group. The repeated figure and all its repetitions occur
-            within the same measure.
+            Only in CWMN do the figure and its repetitions in a <a href="#repeat-group">repeat group</a>
+            have to stay within a single measure.
         </li>
         <li id="feature-measure-repeats-discouraged">
             Measure repeats are syntactically available, but the specification discourages their use with Mensural
