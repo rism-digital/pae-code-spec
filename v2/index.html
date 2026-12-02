@@ -56,6 +56,10 @@
                 },
             ],
             localBiblio: {
+                "PAEC1": {
+                    title: "Plaine and Easie Code, Version 1",
+                    href: "https://plaine-and-easie.info/v1/index.html"
+                },
                 "ScientificPitch": {
                     authors: ["Young, Robert W"],
                     title: "Terminology for Logarithmic Frequency Units",
@@ -69,6 +73,13 @@
                     href: "https://www.cmme.org/misc/refsheet.pdf",
                     publisher: "Computerized Mensural Music Editing",
                     rawDate: "May 2004"
+                },
+                "LiberUsualis": {
+                    editors: ["Benedictines of Solesmes"],
+                    title: "The Liber Usualis, with Introduction and Rubrics in English",
+                    href: "https://www.musicasacra.com/pdf/liberusualis.pdf",
+                    publisher: "Desclée Company, Tournai and New York",
+                    rawDate: "1961"
                 },
                 "MARC21": {
                     authors: ["Network Development and MARC Standards Office"],
@@ -155,7 +166,7 @@
     <h2>Introduction</h2>
     <p>
         The Plaine and Easie Code ("the Code") was first defined in 1964 by Barry S. Brook and Murray Gould
-        [<span>[[BrookGould1964|BrookGould1964]]; [[Brook1965|Brook1965]]</span>]. Perhaps the most important design
+        [<span>[[?BrookGould1964|BrookGould1964]]; [[?Brook1965|Brook1965]]</span>]. Perhaps the most important design
         feature of this system was that it used the plain characters of a typewriter, and that it would be so simple as to
         add "a few additional seconds" to the process of cataloging a musical source. These few extra
         seconds added little burden to the itinerant cataloger, but opened up a world of possibilities
@@ -216,7 +227,7 @@
         <dt><dfn>Circle of Fifths</dfn></dt>
         <dd>
             The arrangement of the tonics of the 12 major or minor keys by ascending or descending perfect 5ths,
-            thus making a closed circle: C–G–D–A–E–B–F♯ = G♭–D♭–A♭–E♭–B♭–F–C. [[GroveMusicFifths]]
+            thus making a closed circle: C–G–D–A–E–B–F♯ = G♭–D♭–A♭–E♭–B♭–F–C. [[?GroveMusicFifths]]
         </dd>
         <dt><dfn>Common Western Music Notation</dfn></dt>
         <dd>
@@ -240,12 +251,12 @@
         <dt><dfn data-local-lt="Mensural|Mensural notation">Mensural Music Notation</dfn></dt>
         <dd>
             A system of written musical notation distinguished by proportion-based durations
-            and the absence of measures.
+            and the absence of measures ([[?MensuralReference]]).
         </dd>
         <dt><dfn data-local-lt="Neume|Neume notation">Neume Notation</dfn></dt>
         <dd>
             A system of written musical notation used primarily for chant and other sung
-            liturgical repertories.
+            liturgical repertories ([[?LiberUsualis]], pp. ix–xiv).
         </dd>
         <dt><dfn data-local-lt="renderer|renderers">Renderer</dfn></dt>
         <dd>
@@ -304,9 +315,9 @@
         </p>
         <p>
             The second character uses the characters <code>-</code> to indicate modern notation,
-            <code>*</code> to indicate <a data-lt="Mensural Music Notation">mensural music notation</a>, or <code>:</code> to indicate
-            <a>neume notation</a>. Each of these notation types imposes different interpretations on the staff and
-            music notation of the incipit.
+            <code>*</code> to indicate <a data-lt="Mensural Music Notation">mensural music notation</a>,
+            or <code>:</code> to indicate <a>neume notation</a>. Each of these notation types imposes different
+            interpretations on the staff and music notation of the incipit.
         </p>
         <p>
             The third character is a numeric value in the range 1-5, and indicates the reference staff line
@@ -1302,8 +1313,7 @@
         <section id="octaves">
             <h4>Octaves</h4>
             <p>
-                Octaves in Plaine and Easie are enumerated according to [[ScientificPitch]]. The boundary note
-                between octaves is C.
+                Each octave begins on C and ends on B. Octave 4 spans C4 ("middle C") through B4 ([[?ScientificPitch]]).
             </p>
             <p>
                 Octaves are indicated using the apostrophe <code>'</code> for octave C4 and above, and the comma
@@ -2743,7 +2753,7 @@
     <section id="character-encodings">
         <h3>Character Encodings</h3>
         <p>
-            All characters used in the Plaine and Easie Code <a>encoding</a> MUST be within the [[ASCII]]
+            All characters used in the Plaine and Easie Code <a>encoding</a> MUST be within the [[!ASCII]]
             code range. Plaine and Easie MAY be transmitted as part of another encoding standard,
             such as UTF-8, as long as the characters used within the encoding itself do not
             fall outside the ASCII range.
@@ -2751,7 +2761,7 @@
         <p>
             Depending on the application, some ASCII characters MAY be encoded in another
             way; for example, Plaine and Easie Code could be embedded in HTML where some
-            characters are replaced by <a data-cite="html#named-character-references">Named
+            characters are replaced by <a data-cite="?html#named-character-references">Named
             character references</a>.
         </p>
         <aside class="note">
@@ -2766,8 +2776,8 @@
         <h3>MARC21 and UNIMARC</h3>
         <p>
             The Plaine and Easie Code is accepted as a format within a MARC (Machine Readable Catalog)
-            or UNIMARC (Universal MARC) record. The specifics of each system are given in the [[MARC21]]
-            documentation or in the [[UNIMARC]] documentation. The <code>031</code> MARC21 field is used
+            or UNIMARC (Universal MARC) record. The specifics of each system are given in the [[!MARC21]]
+            documentation or in the [[!UNIMARC]] documentation. The <code>031</code> MARC21 field is used
             to record incipits, while UNIMARC uses the <code>036</code> field. The subfields used by these
             formats for Plaine and Easie Code are given in [[[#marc21-unimarc-subfields]]].
         </p>
@@ -2775,7 +2785,7 @@
             In both systems, the <code>$2</code> subfield indicates the coding system used for the
             incipit. This code MUST be <code>pe2</code> for Version 2 of the Plaine and Easie Code. If <code>$2</code>
             is omitted, or if the value of <code>$2</code> is <code>pe</code>, then the values in the field
-            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code.
+            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]].
         </p>
         <aside class="note">
             <p>
@@ -2862,15 +2872,15 @@
             Any fields following an <code>@end</code> field MUST be considered part of another encoding. A
             value for the <code>@end</code> field MAY be provided. If no value is provided, the <code>@end</code> field
             MUST NOT end with a colon. The value of the <code>@end</code> field MUST NOT contain a newline character,
-            but MAY contain any ASCII Graphic Character, as defined in [[RFC20]].
+            but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <p>
             The <code>@version</code> identifier MUST be present for encodings that conform to version 2 of the
             specification, and the value of the <code>@version</code> identifier MUST be <code>pe2</code>. If
             a <code>@version</code> identifier is not specified, or if any other value other than
             <code>pe2</code> is found in the <code>@version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code. A value of <code>pe</code> MAY be used to identify
-            those encodings.
+            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
+            used to identify those encodings.
         </p>
         <aside class="example" title="Multi-line text with field delimiters">
             <pre>
@@ -2886,7 +2896,7 @@
     <section>
         <h3>JavaScript Object Notation (JSON)</h3>
         <p>
-            Plaine and Easie Code can be represented as JavaScript Object Notation ([[JSON]]). All JSON encodings of
+            Plaine and Easie Code can be represented as JavaScript Object Notation ([[!JSON]]). All JSON encodings of
             the Plaine and Easie Code MUST be valid JSON.
         </p>
         <p>
@@ -2901,7 +2911,7 @@
         </p>
         <p>
             The <code>label</code> key MAY be provided. The value of the <code>label</code> key MUST NOT contain a
-            newline character, but MAY contain any ASCII Graphic Character, as defined in [[RFC20]].
+            newline character, but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <aside class="note">
             <p>
@@ -2917,8 +2927,8 @@
             specification, and the value of the <code>version</code> key MUST be <code>pe2</code>. If
             a <code>version</code> key is not specified, or if any other value other than
             <code>pe2</code> is found in the <code>version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code. A value of <code>pe</code> MAY be used to identify
-            those encodings.
+            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
+            used to identify those encodings.
         </p>
         <aside class="example" title="JavaScript Object Notation (JSON)">
             <pre>
