@@ -1766,6 +1766,20 @@
                         <td class="notation-code">
                             <script type="application/json">
                                 {
+                                    "clef": "C:3",
+                                    "data": "CuDuEF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>CuDuEF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>C, D, and E form one ligature group.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
                                     "clef": "G+2",
                                     "data": "4Cu8Du,A",
                                     "version": "pe2"
@@ -2597,6 +2611,7 @@
                     <tr>
                         <th>Code</th>
                         <th>Notation</th>
+                        <th>Remarks</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -2612,6 +2627,23 @@
                             <code>'2A-//%F-4$xFC ,8B-4-2-/@3/2 '1C2-//</code>
                         </td>
                         <td class="notation-result"></td>
+                        <td>The clef and key signature change together. The time signature changes later.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C:3",
+                                    "data": ",AB'CD%F:3 C,BAG",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>;pe2%C:3 ,AB'CD%F:3 C,BAG</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            After D, <code>%F:3</code> changes the C clef to an F clef on the third line.
+                        </td>
                     </tr>
                     </tbody>
                 </table>
