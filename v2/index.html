@@ -6,7 +6,7 @@
     <title>Plaine and Easie Code, Version 2</title>
     <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
     <script src="https://www.verovio.org/javascript/latest/verovio-toolkit-wasm.js" defer></script>
-    <script type="application/javascript" src="/static/js/verovio-rendering.js" defer></script>
+    <script type="application/javascript" src="../static/js/verovio-rendering.js" defer></script>
 
     <script class="remove">
         // All config options at https://respec.org/docs/
@@ -21,7 +21,7 @@
                 orcid: "0000-0003-2663-0003"
             }, {
                 name: "Balázs Mikusi",
-                company: "RISM Editorial Center",
+                company: "RISM Editorial Network",
                 url: "https://rism.info",
                 orcid: "0000-0001-9662-4675"
             }, {
@@ -31,7 +31,7 @@
                 orcid: "0000-0002-9525-4331"
             }, {
                 name: "Jennifer Ward",
-                company: "RISM Editorial Center",
+                company: "RISM Editorial Network",
                 url: "https://rism.info",
                 orcid: "0000-0001-5740-3140"
             }],
@@ -48,7 +48,7 @@
             maxTocLevel: 4,
             logos: [
                 {
-                    src: "/static/img/pae-logo.svg",
+                    src: "../static/img/pae-logo.svg",
                     alt: "Plaine and Easie Code Logo",
                     width: 200,
                     // height: 42,
@@ -56,6 +56,10 @@
                 },
             ],
             localBiblio: {
+                "PAEC1": {
+                    title: "Plaine and Easie Code, Version 1",
+                    href: "https://plaine-and-easie.info/v1/index.html"
+                },
                 "ScientificPitch": {
                     authors: ["Young, Robert W"],
                     title: "Terminology for Logarithmic Frequency Units",
@@ -69,6 +73,13 @@
                     href: "https://www.cmme.org/misc/refsheet.pdf",
                     publisher: "Computerized Mensural Music Editing",
                     rawDate: "May 2004"
+                },
+                "LiberUsualis": {
+                    editors: ["Benedictines of Solesmes"],
+                    title: "The Liber Usualis, with Introduction and Rubrics in English",
+                    href: "https://www.musicasacra.com/pdf/liberusualis.pdf",
+                    publisher: "Desclée Company, Tournai and New York",
+                    rawDate: "1961"
                 },
                 "MARC21": {
                     authors: ["Network Development and MARC Standards Office"],
@@ -119,7 +130,8 @@
             all: revert !important;
         }
 
-        .notation-result svg {
+        .notation-result svg,
+        .rendered-notation svg {
             background: white;
         }
 
@@ -154,8 +166,8 @@
     <h2>Introduction</h2>
     <p>
         The Plaine and Easie Code ("the Code") was first defined in 1964 by Barry S. Brook and Murray Gould
-        [[BrookGould1964]][[Brook1965]]. Perhaps the most important design feature of this system
-        was that it used the plain characters of a typewriter, and that it would be so simple as to
+        [<span>[[?BrookGould1964|BrookGould1964]]; [[?Brook1965|Brook1965]]</span>]. Perhaps the most important design
+        feature of this system was that it used the plain characters of a typewriter, and that it would be so simple as to
         add "a few additional seconds" to the process of cataloging a musical source. These few extra
         seconds added little burden to the itinerant cataloger, but opened up a world of possibilities
         in aggregate as they served to uniquely identify, distinguish, and collate musical sources in ways
@@ -191,12 +203,12 @@
     </p>
     <p>
         Catalogers who are familiar with Version 1 of the Plaine and Easie Code may wish to consult
-        the <a href="/v2/changes.html">Change Log</a> to see what has changed in Version 2.
+        the <a href="changes.html">Change Log</a> to see what has changed in Version 2.
     </p>
     <p>
-        The Plaine and Easie Code is maintained by the Digital and Editorial Centers of the
-        Répertoire International des Sources Musicales (RISM), and by the International Association of Music
-        Libraries, Archives and Documentation Centres (IAML) for use as an exchange format in the library environment.
+        The Plaine and Easie Code is maintained by the Répertoire International des Sources Musicales (RISM) and by
+        the International Association of Music Libraries, Archives and Documentation Centres (IAML) for use as an
+        exchange format for notated incipits in library catalogs.
     </p>
     <aside class="note">
         <p>
@@ -215,7 +227,7 @@
         <dt><dfn>Circle of Fifths</dfn></dt>
         <dd>
             The arrangement of the tonics of the 12 major or minor keys by ascending or descending perfect 5ths,
-            thus making a closed circle: C–G–D–A–E–B–F♯ = G♭–D♭–A♭–E♭–B♭–F–C. [[GroveMusicFifths]]
+            thus making a closed circle: C–G–D–A–E–B–F♯ = G♭–D♭–A♭–E♭–B♭–F–C. [[?GroveMusicFifths]]
         </dd>
         <dt><dfn>Common Western Music Notation</dfn></dt>
         <dd>
@@ -239,21 +251,26 @@
         <dt><dfn data-local-lt="Mensural|Mensural notation">Mensural Music Notation</dfn></dt>
         <dd>
             A system of written musical notation distinguished by proportion-based durations
-            and the absence of measures.
+            and the absence of measures ([[?MensuralReference]]).
         </dd>
         <dt><dfn data-local-lt="Neume|Neume notation">Neume Notation</dfn></dt>
         <dd>
             A system of written musical notation used primarily for chant and other sung
-            liturgical repertories.
+            liturgical repertories ([[?LiberUsualis]], pp. ix–xiv).
         </dd>
         <dt><dfn data-local-lt="renderer|renderers">Renderer</dfn></dt>
         <dd>
             A software application that renders Plaine and Easie Code as music notation.
             A renderer may also produce sound output, for example through MIDI.
         </dd>
+        <dt><dfn>Sounding Duration</dfn></dt>
+        <dd>
+            The duration that is heard when the music is performed, which may be different from the
+            written duration value of the note.
+        </dd>
         <dt><dfn>Sounding Pitch</dfn></dt>
         <dd>
-            The pitch that is heard when the music is performed, independent of how that
+            The pitch that is heard when the music is performed, which may be different from the
             pitch is written on the staff.
         </dd>
         <dt><dfn>Staff</dfn></dt>
@@ -266,10 +283,15 @@
         <dd>
             The person or people who transcribe a musical source into Plaine and Easie Code.
         </dd>
+        <dt><dfn>Written Duration</dfn></dt>
+        <dd>
+            The duration of a note, according to its graphical appearance, which may differ from the
+            duration of the note when it is performed.
+        </dd>
         <dt><dfn>Written Pitch</dfn></dt>
         <dd>
-            The pitch represented by a note as it is written on the staff, independent of how
-            it sounds when performed.
+            The pitch represented by a note as it is written on the staff, which may differ from its pitch
+            when performed.
         </dd>
     </dl>
 </section>
@@ -293,9 +315,9 @@
         </p>
         <p>
             The second character uses the characters <code>-</code> to indicate modern notation,
-            <code>*</code> to indicate <a data-lt="Mensural Music Notation">mensural music notation</a>, or <code>:</code> to indicate
-            <a>neume notation</a>. Each of these notation types imposes different interpretations on the staff and
-            music notation of the incipit.
+            <code>*</code> to indicate <a data-lt="Mensural Music Notation">mensural music notation</a>,
+            or <code>:</code> to indicate <a>neume notation</a>. Each of these notation types imposes different
+            interpretations on the staff and music notation of the incipit.
         </p>
         <p>
             The third character is a numeric value in the range 1-5, and indicates the reference staff line
@@ -563,6 +585,21 @@
                     <td class="notation-result"></td>
                     <td>F, C, G, and D sharp. The C and D are marked as supplied by the <a>transcriber</a>.</td>
                 </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C:3",
+                                "keysig": "bB",
+                                "data": ",GAB'CD",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>;pe2%C:3$bB ,GAB'CD</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>B-flat key signature in neume notation. The B in the melody needs no separate accidental.</td>
+                </tr>
                 </tbody>
             </table>
         </aside>
@@ -782,7 +819,6 @@
 </section>
 <section id="musical-notation">
     <h2>Musical Notation</h2>
-    <div class="issue" data-number="97"></div>
     <section id="structure">
         <h3>Structure</h3>
         <p>
@@ -819,19 +855,19 @@
                     <td>When specified, MUST precede all other characters.</td>
                 </tr>
                 <tr>
-                    <td>Octave</td>
-                    <td><code>[,']{0,4}</code></td>
+                    <td><a href="#octaves">Octave</a></td>
+                    <td><code>'{1,4}</code> or <code>,{1,3}</code></td>
                     <td>Optional</td>
                     <td rowspan="2">Duration and octave MAY occur in either order</td>
                 </tr>
                 <tr>
-                    <td>Duration / Duration Dot</td>
-                    <td><code>[0-9](.{0,4})</code></td>
+                    <td><a href="#durations">Duration / Duration Dot</a></td>
+                    <td><code>[0-9][.]{0,4}</code></td>
                     <td>Optional</td>
                 </tr>
                 <tr>
-                    <td>Accidental</td>
-                    <td><code>[xbn]</code></td>
+                    <td><a href="#accidentals">Accidental</a></td>
+                    <td><code>x</code>, <code>xx</code>, <code>b</code>, <code>bb</code>, or <code>n</code></td>
                     <td>Optional</td>
                     <td></td>
                 </tr>
@@ -869,11 +905,10 @@
             time signature, from the music notation that follows the change.
         </p>
         <p id="implied-duration-octave">
-            To aid in writing succinct incipits, <a href="#durations">duration</a> and <a href="#octaves">octave</a>
-            values do not need to be stated on every note. Where a duration or octave value is omitted, the most
-            recently stated value of the same type is used. If no value of that type has been stated anywhere in the
-            encoding, the default value for that type is used. See the sections on <a href="#durations">duration</a>
-            and <a href="#octaves">octave</a> for the default values.
+            An implied duration or octave is the value used when that property is omitted. Unless a more specific
+            value applies, use the most recently stated value of the same type. If none has been stated yet, use the
+            initial default. See <a href="#durations">Durations</a> and <a href="#octaves">Octaves</a> for the
+            initial defaults.
         </p>
     </section>
     <section id="notes-and-rests">
@@ -1056,8 +1091,8 @@
                 specified duration is used for all following notes or rests.
             </p>
             <p>
-                An <a>encoding</a> MAY omit all duration indications. If no duration is supplied on any note or rest,
-                all notes or rests have an implied duration value of <code>4</code> (quarter / crochet / semiminim).
+                An <a>encoding</a> MAY omit all duration indications. In CWMN and mensural notation, the initial
+                default duration is <code>4</code> (quarter note and semiminim, respectively).
             </p>
             <p>
                 Duration values MUST be interpreted differently if the encoding is in
@@ -1068,6 +1103,33 @@
             <p>
                 Notes and rests in neume notation MUST NOT be given a duration value, and there is no implied duration.
             </p>
+            <aside class="example" title="Encoding a Neume Incipit">
+                <table class="simple" style="width: 100%">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Notation</th>
+                        <th>Remarks</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C:3",
+                                    "data": "CDEDCA",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>;pe2%C:3 CDEDCA</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Neume C clef on the third line, with no duration values or time signature.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </aside>
             <p>
                 For <abbr>CWMN</abbr> the period character <code>.</code> MAY be used to indicate a dot of augmentation,
                 extending the duration of the note or rest by half the indicated duration value. This character MUST be
@@ -1130,7 +1192,7 @@
                     </tbody>
                 </table>
             </aside>
-            <section>
+            <section id="duration-patterns">
                 <h5>Duration pattern</h5>
                 <p>
                     A duration pattern encodes a repeated sequence of duration values once, before
@@ -1174,7 +1236,8 @@
                                     {
                                         "clef": "G-2",
                                         "timesig": "3/2",
-                                        "data": "'8.68{AB''C}{DEF}"
+                                        "data": "'8.68{AB''C}{DEF}",
+                                        "version": "pe2"
                                     }
                                 </script>
                                 <code>'8.68{AB''C}{DEF}</code>
@@ -1190,7 +1253,8 @@
                                     {
                                         "clef": "G-2",
                                         "timesig": "3/2",
-                                        "data": "'8.68(AB''C)(DEF)"
+                                        "data": "'8.68(AB''C)(DEF)",
+                                        "version": "pe2"
                                     }
                                 </script>
                                 <code>'8.68(AB''C)(DEF)</code>
@@ -1249,8 +1313,7 @@
         <section id="octaves">
             <h4>Octaves</h4>
             <p>
-                Octaves in Plaine and Easie are enumerated according to [[ScientificPitch]]. The boundary note
-                between octaves is C.
+                Each octave begins on C and ends on B. Octave 4 spans C4 ("middle C") through B4 ([[?ScientificPitch]]).
             </p>
             <p>
                 Octaves are indicated using the apostrophe <code>'</code> for octave C4 and above, and the comma
@@ -1267,8 +1330,8 @@
                 octave indication is used for all following notes until a new octave is indicated.
             </p>
             <p>
-                An <a>encoding</a> MAY omit all octave indications. If no octave is supplied on any note, all notes are
-                assumed to be in octave C4.
+                An <a>encoding</a> MAY omit all octave indications. The initial default octave is <code>'</code>
+                (C4 through B4).
             </p>
             <aside class="example" title="Encoding Octaves">
                 <table class="simple" style="width: 100%;">
@@ -1477,10 +1540,15 @@
         <section id="single-rests">
             <h4>Rests</h4>
             <p>
-                Rests for single notes are indicated by a hyphen/minus character <code>-</code>. This character
+                Single rests are indicated by a hyphen/minus character <code>-</code>. This character
                 MAY be preceded by a <a href="#durations">duration</a> value giving the musical duration of the rest.
-                If the duration is omitted, the last specified duration is used. If no duration is supplied in the
-                <a>encoding</a> a default duration of <code>4</code> is assumed.
+                In CWMN and mensural notation, if the duration is omitted, the rest uses the last specified
+                duration. If none has been specified yet, the rest uses the initial default duration of
+                <code>4</code>.
+            </p>
+            <p>
+                A <a href="#fermatas">fermata</a> MAY be added to a rest. When provided, it MUST immediately follow
+                the <code>-</code>.
             </p>
             <aside class="example" title="Encoding Rests">
                 <table class="simple" style="width: 100%">
@@ -1781,47 +1849,70 @@
             </aside>
         </section>
         <section id="tuplets">
-            <div class="issue" data-number="123"></div>
             <h4>Tuplets</h4>
             <p>
-                Tuplet groups are enclosed within parentheses <code>()</code>.
+                Tuplets are enclosed within parentheses <code>()</code>.
             </p>
             <p>
-                A tuplet group MUST begin with a duration value as the first character
-                after the opening parenthesis <code>(</code> to indicate the total duration
-                of the tuplet group.
+                A <a href="#durations">duration value</a> MAY immediately follow the opening parenthesis <code>(</code>.
+                This value indicates the total <a>sounding duration</a> occupied by the tuplet. A semicolon <code>;</code>
+                MUST immediately follow this duration value to separate it from any other duration value
+                given in the tuplet.
             </p>
-            <aside class="note">
+            <p>
+                A tuplet number MAY be provided before the closing parenthesis <code>)</code>. A semicolon
+                <code>;</code> separates the notes of the tuplet from the tuplet number. If provided, the tuplet
+                number MUST be either a positive integer, or a ratio written as two positive integers separated by a
+                colon character <code>:</code>.
+            </p>
+            <p>
+                If no tuplet number is provided, a value of <code>3</code> is implied.
+            </p>
+            <p>
+                Tuplets MUST NOT be used in Neume Notation.
+            </p>
+            <aside class="note" title="Tuplet encoding explained">
                 <p>
-                    For example, if a tuplet has three eighth notes within the space of two,
-                    then the duration would be <code>4</code> to indicate the tuplet has a duration of
-                    one beat, assuming a quarter note is one beat in the time signature.
+                    In <code>(8;6ABC;3)</code>, the value <code>8;</code> after the opening
+                    parenthesis indicates the <a>sounding duration</a> occupied by the tuplet group. The
+                    value <code>6</code> after the total duration indicates the <a>written duration</a>
+                    as sixteenth notes. The value <code>;3</code> after the semicolon is the tuplet number
+                    displayed in a bracket above the tuplet.
                 </p>
-            </aside>
-            <p>
-                A semicolon character <code>;</code> and a positive integer MAY be the final character
-                before the closing parenthesis, <code>)</code>, of a tuplet group. This number indicates the number of
-                beat divisions in the group; that is, the number of beats that occur within
-                the tuplet in the space of the given duration value. If a number is not
-                given, a value of <code>3</code> is assumed.
-            </p>
-            <p>
-                A duration value MAY be given immediately preceding the opening parenthesis <code>(</code>.
-                This value indicates the rendered duration value for all notes within the tuplet, but has
-                no actual effect on the note duration. If no duration value is given, then the last stated duration
-                value is used. If no duration value is stated in the <a>encoding</a>, a default duration value of
-                <code>4</code> is assumed.
-            </p>
-            <aside class="note">
-                Since the default number of beats in the tuplet is <code>3</code>, these two
-                encodings of a triplet are considered to be equivalent:
-
-                <aside class="example">
-                    <pre class="code">
-                        8(6ABC;3) or 8({6ABC};3)
-                        8(6ABC) or 8({6ABC})
-                    </pre>
-                </aside>
+                <p>
+                    Since the default displayed tuplet number is <code>3</code>, the encodings
+                    <code>(8;6ABC;3)</code> and <code>(8;6ABC)</code> are equivalent. Likewise,
+                    <code>({6ABC};3)</code> and <code>({6ABC})</code> are equivalent.
+                </p>
+                <p>
+                    Applications that render notation are free to choose how tuplet labels are
+                    displayed. They may choose to display the label only if explicitly provided,
+                    may choose to always display a label using the implied default, or may choose
+                    to never show any tuplet labels.
+                </p>
+                <p>
+                    The diagram labels the parts of the tuplet encoding shown in the example below.
+                </p>
+                <pre>
+                    (8;6ABC;3)
+                     | |    |
+                     | |    +-- displayed tuplet number (optional)
+                     | +------- A B C as sixteenth notes
+                     +--------- sounding duration of the tuplet (optional)
+                </pre>
+                <div class="notation-example">
+                    <div class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "c",
+                                "data": "(8;6ABC;3)",
+                                "version": "pe2"
+                            }
+                        </script>
+                    </div>
+                    <div class="rendered-notation" style="text-align: center"></div>
+                </div>
             </aside>
             <aside class="example" title="Encoding Tuplets">
                 <table class="simple" style="width: 100%">
@@ -1839,14 +1930,14 @@
                                 {
                                     "clef": "G-2",
                                     "timesig": "c",
-                                    "data": "4(6'DEFGA;5)",
+                                    "data": "(4;'6DEFGA;5)",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>4(6'DEFGA;5)</code>
+                            <code>(4;'6DEFGA;5)</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Quintuplet, 5 16th notes, in the space of a quarter note</td>
+                        <td>Five sixteenth notes in the space of a quarter note</td>
                     </tr>
                     <tr class="notation-example">
                         <td class="notation-code">
@@ -1854,29 +1945,14 @@
                                 {
                                     "clef": "G-2",
                                     "timesig": "c",
-                                    "data": "8({'3DEFGA};5)",
+                                    "data": "(8;{'3DEFGA};5)",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>8({'3DEFGA};5)</code>
+                            <code>(8;{'3DEFGA};5)</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Quintuplet, 5 32nd notes, in the space of an eighth note, with beamed notes</td>
-                    </tr>
-                    <tr class="notation-example">
-                        <td class="notation-code">
-                            <script type="application/json">
-                                {
-                                    "clef": "G-2",
-                                    "timesig": "c",
-                                    "data": "4('4D8E)4('4D8E)",
-                                    "version": "pe2"
-                                }
-                            </script>
-                            <code>4('4D8E)4('4D8E)</code>
-                        </td>
-                        <td class="notation-result"></td>
-                        <td>Two triplet values of varying duration.</td>
+                        <td>Five beamed thirty-second notes in the space of an eighth note</td>
                     </tr>
                     </tbody>
                 </table>
@@ -1897,8 +1973,7 @@
                chord.
             </p>
             <p>
-                If the chord duration is omitted, the last specified duration is used. If no duration is
-                supplied in the <a>encoding</a>, a default duration of <code>4</code> is assumed.
+                If the chord duration is omitted, the rules for implied <a href="#durations">durations</a> apply.
             </p>
             <p>
                 A chord MAY be followed by the modifier characters <code>t</code> and <code>p</code>
@@ -2053,10 +2128,16 @@
         <section id="fermatas">
             <h4>Fermatas</h4>
             <p>
-                The lower-case character <code>p</code> is used to indicate
-                a fermata on a note. The <code>p</code> MUST follow the <a href="#note-names">note name</a>.
-                If there is also a <a href="#trills">trill</a>, the <code>p</code> MUST follow
-                the trill character.
+                The lower-case character <code>p</code> is used to indicate a fermata.
+            </p>
+            <p>
+                For notes, the <code>p</code> MUST immediately follow the note name. If there is also
+                a <a href="#trills">trill</a>, the <code>p</code> MUST follow the trill character.
+            </p>
+            <p>
+                For fermatas on rests, multi-measure rests, and chords, see the sections on
+                <a href="#single-rests">single rests</a>, <a href="#measure-rests">measure rests</a>, and
+                <a href="#chords">chords</a>, respectively.
             </p>
             <aside class="example">
                 <table class="simple" style="width: 100%">
@@ -2409,9 +2490,14 @@
                 In this case, the number MAY be omitted.
             </p>
             <p>
-                Measure rests MUST be preceded and followed by a <a href="#bar-lines">bar line</a> character, unless
+                Measure rests MUST be preceded and followed by a <a href="#bar-lines">bar line</a>, unless
                 the measure rest is the first <a>logical unit</a> in the <a>encoding</a>. In this case, the preceding
                 bar line is not necessary.
+            </p>
+            <p>
+                A <a href="#fermatas">fermata</a> for a measure rest MAY be supplied. If provided, the <code>p</code>
+                MUST immediately follow the <code>=</code>, or, if the number of measures is specified, MUST immediately
+                follow this number.
             </p>
             <p>
                 Measure rests MUST NOT be used with Mensural and Neume notations, due to the general absence of
@@ -2595,15 +2681,15 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "timesig": "3/2",
-                                    "data": "'4ABAG/i/i/",
+                                    "timesig": "2/4",
+                                    "data": "!8{AB}!f/i/i/",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>!8{AB}!f/i/i</code>
+                            <code>!8{AB}!f/i/i/</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Repeat the figure, then repeat the measure.</td>
+                        <td>Repeat the figure, then repeat the measure twice.</td>
                     </tr>
                     </tbody>
                 </table>
@@ -2643,8 +2729,8 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "timesig": "3/2",
-                                    "data": "'8.68{AB''C}{DEF}",
+                                    "timesig": "4/4",
+                                    "data": "'4ABAG/i/i/",
                                     "version": "pe2"
                                 }
                             </script>
@@ -2667,7 +2753,7 @@
     <section id="character-encodings">
         <h3>Character Encodings</h3>
         <p>
-            All characters used in the Plaine and Easie Code <a>encoding</a> MUST be within the [[ASCII]]
+            All characters used in the Plaine and Easie Code <a>encoding</a> MUST be within the [[!ASCII]]
             code range. Plaine and Easie MAY be transmitted as part of another encoding standard,
             such as UTF-8, as long as the characters used within the encoding itself do not
             fall outside the ASCII range.
@@ -2675,7 +2761,7 @@
         <p>
             Depending on the application, some ASCII characters MAY be encoded in another
             way; for example, Plaine and Easie Code could be embedded in HTML where some
-            characters are replaced by <a data-cite="html#named-character-references">Named
+            characters are replaced by <a data-cite="?html#named-character-references">Named
             character references</a>.
         </p>
         <aside class="note">
@@ -2690,8 +2776,8 @@
         <h3>MARC21 and UNIMARC</h3>
         <p>
             The Plaine and Easie Code is accepted as a format within a MARC (Machine Readable Catalog)
-            or UNIMARC (Universal MARC) record. The specifics of each system are given in the [[MARC21]]
-            documentation or in the [[UNIMARC]] documentation. The <code>031</code> MARC21 field is used
+            or UNIMARC (Universal MARC) record. The specifics of each system are given in the [[!MARC21]]
+            documentation or in the [[!UNIMARC]] documentation. The <code>031</code> MARC21 field is used
             to record incipits, while UNIMARC uses the <code>036</code> field. The subfields used by these
             formats for Plaine and Easie Code are given in [[[#marc21-unimarc-subfields]]].
         </p>
@@ -2699,7 +2785,7 @@
             In both systems, the <code>$2</code> subfield indicates the coding system used for the
             incipit. This code MUST be <code>pe2</code> for Version 2 of the Plaine and Easie Code. If <code>$2</code>
             is omitted, or if the value of <code>$2</code> is <code>pe</code>, then the values in the field
-            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code.
+            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]].
         </p>
         <aside class="note">
             <p>
@@ -2786,15 +2872,15 @@
             Any fields following an <code>@end</code> field MUST be considered part of another encoding. A
             value for the <code>@end</code> field MAY be provided. If no value is provided, the <code>@end</code> field
             MUST NOT end with a colon. The value of the <code>@end</code> field MUST NOT contain a newline character,
-            but MAY contain any ASCII Graphic Character, as defined in [[RFC20]].
+            but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <p>
             The <code>@version</code> identifier MUST be present for encodings that conform to version 2 of the
             specification, and the value of the <code>@version</code> identifier MUST be <code>pe2</code>. If
             a <code>@version</code> identifier is not specified, or if any other value other than
             <code>pe2</code> is found in the <code>@version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code. A value of <code>pe</code> MAY be used to identify
-            those encodings.
+            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
+            used to identify those encodings.
         </p>
         <aside class="example" title="Multi-line text with field delimiters">
             <pre>
@@ -2810,7 +2896,7 @@
     <section>
         <h3>JavaScript Object Notation (JSON)</h3>
         <p>
-            Plaine and Easie Code can be represented as JavaScript Object Notation ([[JSON]]). All JSON encodings of
+            Plaine and Easie Code can be represented as JavaScript Object Notation ([[!JSON]]). All JSON encodings of
             the Plaine and Easie Code MUST be valid JSON.
         </p>
         <p>
@@ -2825,7 +2911,7 @@
         </p>
         <p>
             The <code>label</code> key MAY be provided. The value of the <code>label</code> key MUST NOT contain a
-            newline character, but MAY contain any ASCII Graphic Character, as defined in [[RFC20]].
+            newline character, but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <aside class="note">
             <p>
@@ -2841,8 +2927,8 @@
             specification, and the value of the <code>version</code> key MUST be <code>pe2</code>. If
             a <code>version</code> key is not specified, or if any other value other than
             <code>pe2</code> is found in the <code>version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code. A value of <code>pe</code> MAY be used to identify
-            those encodings.
+            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
+            used to identify those encodings.
         </p>
         <aside class="example" title="JavaScript Object Notation (JSON)">
             <pre>
@@ -3206,7 +3292,7 @@
                 <td>Tuplets</td>
                 <td>x</td>
                 <td class="feature-conditional">[x]<sup><a href="#feature-duration-mensural">2</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-neume-rhythm">5</a></sup></td>
+                <td></td>
             </tr>
             <tr>
                 <td>Chords</td>
@@ -3241,32 +3327,32 @@
             <tr>
                 <td>Appoggiatura groups</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">6</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">6</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">5</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">5</a></sup></td>
             </tr>
             <tr>
                 <td>Bar lines</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">7</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">7</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">6</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">6</a></sup></td>
             </tr>
             <tr>
                 <td>Measure rests</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-measure-rest-boundary">8</a></sup></td>
+                <td>x</td>
                 <td></td>
                 <td></td>
             </tr>
             <tr>
                 <td>Repeat groups</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">9</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">9</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">9</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-repeat-groups">7</a></sup></td>
             </tr>
             <tr>
                 <td>Measure repeats</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">10</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">10</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">8</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">8</a></sup></td>
             </tr>
             <tr>
                 <td>Duration patterns</td>
@@ -3295,10 +3381,6 @@
             Beam groups are syntactically available, but the specification discourages their use in Mensural or
             Neume encodings.
         </li>
-        <li id="feature-neume-rhythm">
-            Tuplets require duration values, while Neume notes must not be given duration values and have no
-            implied duration.
-        </li>
         <li id="feature-beams-in-grace-groups">
             Appoggiatura groups are available, but beamed appoggiatura groups inherit the Mensural and Neume
             beam discouragement.
@@ -3307,14 +3389,10 @@
             Bar lines are syntactically available, but the specification discourages their use in Neume and
             Mensural notations.
         </li>
-        <li id="feature-measure-rest-boundary">
-            Measure rests are available for <abbr title="Common Western Music Notation">CWMN</abbr>, but the
-            examples show beginning-of-line measure rests while the prose says measure rests must be preceded
-            and followed by bar lines.
-        </li>
         <li id="feature-repeat-groups">
-            Repeat groups are available, but their permitted contents and measure-boundary requirements are
-            under-specified.
+            A <a href="#repeat-group">repeat group</a> cannot contain a bar line, measure rest, measure repeat,
+            staff definition change, or another repeat group. The repeated figure and all its repetitions occur
+            within the same measure.
         </li>
         <li id="feature-measure-repeats-discouraged">
             Measure repeats are syntactically available, but the specification discourages their use with Mensural
@@ -3326,7 +3404,7 @@
     <h2>Changes</h2>
     <p>
         A list of substantive changes between Version 1 and Version 2 of the Plaine and Easie Code
-        can be found in the <a href="/v2/changes.html">Change Log</a>.
+        can be found in the <a href="changes.html">Change Log</a>.
     </p>
 </section>
 <section id="references"></section>
