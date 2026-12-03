@@ -259,8 +259,8 @@
         </dd>
         <dt><dfn>Sounding Pitch</dfn></dt>
         <dd>
-            The pitch that is heard when the music is performed, which may be different from the
-            pitch is written on the staff.
+            The pitch heard when the music is performed, which may differ from the <a>written pitch</a>.
+            For example, a note written as F sounds F-sharp if an earlier sharp still applies.
         </dd>
         <dt><dfn>Staff</dfn></dt>
         <dd>
@@ -279,8 +279,9 @@
         </dd>
         <dt><dfn>Written Pitch</dfn></dt>
         <dd>
-            The pitch represented by a note as it is written on the staff, which may differ from its pitch
-            when performed.
+            The pitch represented by a note as it is written on the staff, which may differ from its
+            <a>sounding pitch</a>. For example, a note can be written at the F position on the staff without
+            a sharp next to it and still sound F-sharp because an earlier sharp applies.
         </dd>
     </dl>
 </section>
@@ -1500,25 +1501,29 @@
                 <figcaption>Accidental values</figcaption>
             </figure>
             <p>
-                Accidentals MUST be interpreted by their written value, and MUST NOT be interpreted relative
-                to a preceding accidental.
+                If a note has no explicit accidental, its <a>sounding pitch</a> is determined by its
+                <a>written pitch</a> and the last accidental that still applies to the same note name and octave.
+                If no such accidental applies, the note follows the key signature or, if there is no key
+                signature, uses its natural pitch. An accidental MAY be restated on any note.
             </p>
             <p>
-                An accidental specified directly before a note name takes precedence over the
-                <a href="#key-signature">key signature</a>.
+                An accidental specified directly before a note name MUST replace any alteration from an
+                earlier accidental or from the <a href="#key-signature">key signature</a>. The alterations
+                do not combine; For example, in <code>bExE</code>, the second note sounds E-sharp, not E-natural.
             </p>
             <p>
-                In CWMN, if a note has no explicit accidental, its sounding pitch inherits the last accidental specified for
-                the same note name and octave in the same measure. If there is no such accidental, the note
-                follows the key signature or, if there is no key signature, uses its natural pitch. An accidental
-                MAY be restated on any note.
+                In CWMN, an accidental applies to subsequent notes with the same note name and octave
+                within the same measure, unless another accidental is specified for that note name and octave.
+                When a <a href="#ties">tied</a> note crosses a bar line, any accidental that applies to
+                the tied pitch is treated as restated in the second measure. The accidental applies to later
+                notes with the same note name and octave in that measure as well, unless another accidental
+                is specified.
             </p>
             <p>
                 In mensural and neume notation, an accidental applies to the note on which it is specified and
                 to immediately following notes with the same note name and octave, unless another accidental
                 is specified. When a note with a different name or octave intervenes, the earlier accidental
-                no longer applies and MUST be restated if needed again. A note with no explicit or inherited
-                accidental follows the key signature or, if there is no key signature, uses its natural pitch.
+                no longer applies and MUST be restated if needed again.
             </p>
             <aside class="example" title="Encoding Accidentals">
                 <table class="simple" style="width: 100%">
@@ -1546,6 +1551,24 @@
                         <td>
                             In CWMN with no key signature, both Fs in the first measure are F-sharp.
                             The sharp no longer applies after the bar line, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "2/4",
+                                    "data": "bBB/_B",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>bBB/_B</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            The tie joins the second B-flat to the first note of the next measure.
+                            The flat is treated as restated there, so the final B is also B-flat.
                         </td>
                     </tr>
                     <tr class="notation-example">
