@@ -1514,10 +1514,60 @@
                 MAY be restated on any note.
             </p>
             <p>
-                In mensural and neume notation, accidentals do not carry over to later notes. An accidental
-                MUST be specified on each note whose pitch differs from the pitch indicated by the key signature
-                or, if there is no key signature, from the natural pitch of the note.
+                In mensural and neume notation, an accidental applies to the note on which it is specified and
+                to immediately following notes with the same note name and octave, unless another accidental
+                is specified. When a note with a different name or octave intervenes, the earlier accidental
+                no longer applies and MUST be restated if needed again. A note with no explicit or inherited
+                accidental follows the key signature or, if there is no key signature, uses its natural pitch.
             </p>
+            <aside class="example" title="Encoding Accidentals">
+                <table class="simple" style="width: 100%">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Notation</th>
+                        <th>Remarks</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "2/4",
+                                    "data": "xFF/F",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFF/F</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In CWMN with no key signature, both Fs in the first measure are F-sharp.
+                            The sharp no longer applies after the bar line, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C*3",
+                                    "data": "xFFEF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFFEF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In mensural notation with no key signature, the first two Fs are F-sharp.
+                            The sharp no longer applies after the intervening E, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </aside>
         </section>
         <section id="single-rests">
             <h4>Rests</h4>
