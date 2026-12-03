@@ -1830,8 +1830,8 @@
                 <code>u</code> character.
             </p>
             <p>
-                A ligature MUST NOT occur between a note and a rest, and MUST NOT occur between a note and a group
-                of notes. (e.g., between a note and a tuplet.) Ligatures also MUST NOT occur within a tuplet.
+                A ligature MUST NOT occur between a note and a rest, or between a note and a group of notes,
+                such as a <a href="#beams">beam group</a> or a <a href="#repeat-group">repeat group</a>.
             </p>
             <p>
                 When a ligature character is used, it MUST be the final modifier, occurring after the pitch name and
@@ -1990,7 +1990,7 @@
                 If no tuplet number is provided, a value of <code>3</code> is implied.
             </p>
             <p>
-                Tuplets MUST NOT be used in Neume Notation.
+                Tuplets MUST NOT be used in mensural or neume notation.
             </p>
             <aside class="note" title="Tuplet encoding explained">
                 <p>
@@ -3430,7 +3430,7 @@
             <tr>
                 <td>Tuplets</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-duration-mensural">2</a></sup></td>
+                <td></td>
                 <td></td>
             </tr>
             <tr>
