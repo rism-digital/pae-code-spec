@@ -1208,7 +1208,8 @@
                 durations of <code>3</code>, <code>5</code>, or <code>7</code>.
             </p>
             <p>
-                Notes and rests in neume notation MUST NOT be given a duration value, and there is no implied duration.
+                Durations MUST NOT be specified in neume notation, and there is no implied duration. A numeral
+                before a <code>-</code> in neume notation identifies a <a href="#neume-divisions">division</a>.
             </p>
             <aside class="example" title="Encoding a Neume Incipit">
                 <table class="simple" style="width: 100%">
@@ -1647,11 +1648,11 @@
         <section id="single-rests">
             <h4>Rests</h4>
             <p>
-                Single rests are indicated by a hyphen/minus character <code>-</code>. This character
-                MAY be preceded by a <a href="#durations">duration</a> value giving the musical duration of the rest.
-                In CWMN and mensural notation, if the duration is omitted, the rest uses the last specified
-                duration. If none has been specified yet, the rest uses the initial default duration of
-                <code>4</code>.
+                In CWMN and mensural notation, single rests are indicated by a hyphen/minus character
+                <code>-</code>. This character MAY be preceded by a <a href="#durations">duration</a> value
+                giving the musical duration of the rest. If the duration is omitted, the rest uses the last
+                specified duration. If none has been specified yet, the rest uses the initial default duration
+                of <code>4</code>.
             </p>
             <p>
                 A <a href="#fermatas">fermata</a> MAY be added to a rest. When provided, it MUST immediately follow
@@ -1713,6 +1714,77 @@
                     </tbody>
                 </table>
             </aside>
+            <section id="neume-divisions">
+                <h5>Neume Divisions</h5>
+                <p>
+                    In neume notation, <code>-</code> represents a division marking a pause or a boundary
+                    between phrases or sections ([[?LiberUsualis]], pp. xiii–xiv). A numeral MAY immediately
+                    precede <code>-</code> to select the division shown in the table. If the numeral is
+                    omitted, <code>-</code> represents a <em>divisio minima</em>. The numeral identifies the
+                    division and has no duration value.
+                </p>
+                <table class="data">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Division</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>-</code> or <code>8-</code></td>
+                        <td><em>Divisio minima</em> (small division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>4-</code></td>
+                        <td><em>Divisio maior</em> (minor division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>2-</code></td>
+                        <td><em>Divisio maxima</em> (major division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>1-</code></td>
+                        <td><em>Divisio finalis</em> (final division)</td>
+                    </tr>
+                    </tbody>
+                    <caption>Division codes in neume notation</caption>
+                </table>
+                <p>
+                    The numeral MUST be one of the values in the table and MUST NOT be dotted.
+                    Each division is encoded independently.
+                </p>
+                <aside class="example" title="Encoding Neume Divisions">
+                    <table class="simple" style="width: 100%">
+                        <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Notation</th>
+                            <th>Remarks</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="notation-example">
+                            <td class="notation-code">
+                                <script type="application/json">
+                                    {
+                                        "clef": "C:3",
+                                        "data": "CD4-EF-G",
+                                        "version": "pe2"
+                                    }
+                                </script>
+                                <code>CD4-EF-G</code>
+                            </td>
+                            <td class="notation-result"></td>
+                            <td>
+                                The <code>4-</code> marks a <em>divisio maior</em>, and the following
+                                <code>-</code> marks a <em>divisio minima</em>.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </aside>
+            </section>
         </section>
     </section>
     <section id="groups">
@@ -3207,7 +3279,7 @@
                 <td>Apostrophes indicate higher octaves; commas indicate lower octaves.</td>
             </tr>
             <tr>
-                <td>Single rest</td>
+                <td>Single rest or neume division</td>
                 <td><code>-</code> (dash)</td>
                 <td><a href="#single-rests">Rests</a></td>
                 <td>This character also appears in clef definitions, where it has a different meaning.</td>
@@ -3513,8 +3585,8 @@
             are prohibited.
         </li>
         <li id="feature-rests-neume">
-            The rest syntax is not explicitly prohibited for Neume notation, but Neume notes have no duration
-            values and no implied duration, so rest duration semantics need clarification.
+            In neume notation, the rest code represents a <a href="#neume-divisions">division</a> without
+            a duration.
         </li>
         <li id="feature-beams-discouraged">
             Beam groups are syntactically available, but the specification discourages their use in Mensural or
