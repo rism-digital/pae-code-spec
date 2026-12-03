@@ -270,8 +270,8 @@
         </dd>
         <dt><dfn>Sounding Pitch</dfn></dt>
         <dd>
-            The pitch that is heard when the music is performed, which may be different from the
-            pitch is written on the staff.
+            The pitch heard when the music is performed, which may differ from the <a>written pitch</a>.
+            For example, a note written as F sounds F-sharp if an earlier sharp still applies.
         </dd>
         <dt><dfn>Staff</dfn></dt>
         <dd>
@@ -290,8 +290,9 @@
         </dd>
         <dt><dfn>Written Pitch</dfn></dt>
         <dd>
-            The pitch represented by a note as it is written on the staff, which may differ from its pitch
-            when performed.
+            The pitch represented by a note as it is written on the staff, which may differ from its
+            <a>sounding pitch</a>. For example, a note can be written at the F position on the staff without
+            a sharp next to it and still sound F-sharp because an earlier sharp applies.
         </dd>
     </dl>
 </section>
@@ -1208,7 +1209,8 @@
                 durations of <code>3</code>, <code>5</code>, or <code>7</code>.
             </p>
             <p>
-                Notes and rests in neume notation MUST NOT be given a duration value, and there is no implied duration.
+                Durations MUST NOT be specified in neume notation, and there is no implied duration. A numeral
+                before a <code>-</code> in neume notation identifies a <a href="#neume-divisions">division</a>.
             </p>
             <aside class="example" title="Encoding a Neume Incipit">
                 <table class="simple" style="width: 100%">
@@ -1617,25 +1619,29 @@
                 <figcaption>Accidental values</figcaption>
             </figure>
             <p>
-                Accidentals MUST be interpreted by their written value, and MUST NOT be interpreted relative
-                to a preceding accidental.
+                If a note has no explicit accidental, its <a>sounding pitch</a> is determined by its
+                <a>written pitch</a> and the last accidental that still applies to the same note name and octave.
+                If no such accidental applies, the note follows the key signature or, if there is no key
+                signature, uses its natural pitch. An accidental MAY be restated on any note.
             </p>
             <p>
-                An accidental specified directly before a note name takes precedence over the
-                <a href="#key-signature">key signature</a>.
+                An accidental specified directly before a note name MUST replace any alteration from an
+                earlier accidental or from the <a href="#key-signature">key signature</a>. The alterations
+                do not combine; For example, in <code>bExE</code>, the second note sounds E-sharp, not E-natural.
             </p>
             <p>
-                In CWMN, if a note has no explicit accidental, its sounding pitch inherits the last accidental specified for
-                the same note name and octave in the same measure. If there is no such accidental, the note
-                follows the key signature or, if there is no key signature, uses its natural pitch. An accidental
-                MAY be restated on any note.
+                In CWMN, an accidental applies to subsequent notes with the same note name and octave
+                within the same measure, unless another accidental is specified for that note name and octave.
+                When a <a href="#ties">tied</a> note crosses a bar line, any accidental that applies to
+                the tied pitch is treated as restated in the second measure. The accidental applies to later
+                notes with the same note name and octave in that measure as well, unless another accidental
+                is specified.
             </p>
             <p>
                 In mensural and neume notation, an accidental applies to the note on which it is specified and
                 to immediately following notes with the same note name and octave, unless another accidental
                 is specified. When a note with a different name or octave intervenes, the earlier accidental
-                no longer applies and MUST be restated if needed again. A note with no explicit or inherited
-                accidental follows the key signature or, if there is no key signature, uses its natural pitch.
+                no longer applies and MUST be restated if needed again.
             </p>
             <aside class="example" title="Encoding Accidentals">
                 <table class="simple" style="width: 100%">
@@ -1669,6 +1675,24 @@
                         <td class="notation-code">
                             <script type="application/json">
                                 {
+                                    "clef": "G-2",
+                                    "timesig": "2/4",
+                                    "data": "bBB/_B",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>bBB/_B</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            The tie joins the second B-flat to the first note of the next measure.
+                            The flat is treated as restated there, so the final B is also B-flat.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
                                     "clef": "C*3",
                                     "data": "xFFEF",
                                     "version": "pe2"
@@ -1689,11 +1713,11 @@
         <section id="single-rests">
             <h4>Rests</h4>
             <p>
-                Single rests are indicated by a hyphen/minus character <code>-</code>. This character
-                MAY be preceded by a <a href="#durations">duration</a> value giving the musical duration of the rest.
-                In CWMN and mensural notation, if the duration is omitted, the rest uses the last specified
-                duration. If none has been specified yet, the rest uses the initial default duration of
-                <code>4</code>.
+                In CWMN and mensural notation, single rests are indicated by a hyphen/minus character
+                <code>-</code>. This character MAY be preceded by a <a href="#durations">duration</a> value
+                giving the musical duration of the rest. If the duration is omitted, the rest uses the last
+                specified duration. If none has been specified yet, the rest uses the initial default duration
+                of <code>4</code>.
             </p>
             <p>
                 A <a href="#fermatas">fermata</a> MAY be added to a rest. When provided, it MUST immediately follow
@@ -1755,6 +1779,77 @@
                     </tbody>
                 </table>
             </aside>
+            <section id="neume-divisions">
+                <h5>Neume Divisions</h5>
+                <p>
+                    In neume notation, <code>-</code> represents a division marking a pause or a boundary
+                    between phrases or sections ([[?LiberUsualis]], pp. xiii–xiv). A numeral MAY immediately
+                    precede <code>-</code> to select the division shown in the table. If the numeral is
+                    omitted, <code>-</code> represents a <em>divisio minima</em>. The numeral identifies the
+                    division and has no duration value.
+                </p>
+                <table class="data">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Division</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>-</code> or <code>8-</code></td>
+                        <td><em>Divisio minima</em> (small division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>4-</code></td>
+                        <td><em>Divisio maior</em> (minor division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>2-</code></td>
+                        <td><em>Divisio maxima</em> (major division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>1-</code></td>
+                        <td><em>Divisio finalis</em> (final division)</td>
+                    </tr>
+                    </tbody>
+                    <caption>Division codes in neume notation</caption>
+                </table>
+                <p>
+                    The numeral MUST be one of the values in the table and MUST NOT be dotted.
+                    Each division is encoded independently.
+                </p>
+                <aside class="example" title="Encoding Neume Divisions">
+                    <table class="simple" style="width: 100%">
+                        <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Notation</th>
+                            <th>Remarks</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="notation-example">
+                            <td class="notation-code">
+                                <script type="application/json">
+                                    {
+                                        "clef": "C:3",
+                                        "data": "CD4-EF-G",
+                                        "version": "pe2"
+                                    }
+                                </script>
+                                <code>CD4-EF-G</code>
+                            </td>
+                            <td class="notation-result"></td>
+                            <td>
+                                The <code>4-</code> marks a <em>divisio maior</em>, and the following
+                                <code>-</code> marks a <em>divisio minima</em>.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </aside>
+            </section>
         </section>
     </section>
     <section id="groups">
@@ -3249,7 +3344,7 @@
                 <td>Apostrophes indicate higher octaves; commas indicate lower octaves.</td>
             </tr>
             <tr>
-                <td>Single rest</td>
+                <td>Single rest or neume division</td>
                 <td><code>-</code> (dash)</td>
                 <td><a href="#single-rests">Rests</a></td>
                 <td>This character also appears in clef definitions, where it has a different meaning.</td>
@@ -3555,8 +3650,8 @@
             are prohibited.
         </li>
         <li id="feature-rests-neume">
-            The rest syntax is not explicitly prohibited for Neume notation, but Neume notes have no duration
-            values and no implied duration, so rest duration semantics need clarification.
+            In neume notation, the rest code represents a <a href="#neume-divisions">division</a> without
+            a duration.
         </li>
         <li id="feature-beams-discouraged">
             Beam groups are syntactically available, but the specification discourages their use in Mensural or
