@@ -619,25 +619,45 @@
             For neume notation, the time signature MUST NOT be encoded.
         </p>
         <p>
-            <abbr title="Common Western Music Notation">CWMN</abbr> time signatures are expressed as one number
-            above another. These numbers are separated by a <code>/</code> character. The <code>c</code>
-            ("common") and <code>c/</code> ("alla breve") characters MAY be used.
+            A numeric indication MUST consist of either one positive integer, such as <code>3</code>, or two
+            positive integers separated by a <code>/</code>, such as <code>3/2</code>, <code>6/8</code>, or
+            <code>4/4</code>.
         </p>
         <p>
-            <abbr title="Common Western Music Notation">CWMN</abbr> time signatures that indicate alternating
-            <a data-lt="Measure">measures</a> are indicated by transcribing both, separated by a vertical bar
-            <code>|</code> character.
+            In CWMN, the signs <code>c</code> ("common") and <code>c/</code> ("alla breve") MAY be used.
+            Signs based on <code>o</code> and dotted signs such as <code>c.</code> and <code>c./</code>
+            MUST NOT be used in CWMN.
         </p>
         <p>
             For mensuration signs, the <code>c</code> and <code>o</code> characters indicate imperfect and perfect
-            tempus, respectively. A <code>/</code> character can follow the <em>tempus</em> character to
-            indicate diminution. The <code>.</code> character indicates "major" prolation; omitting <code>.</code>
-            indicates "minor" prolation.
+            tempus, respectively. The <code>.</code> character indicates major prolation; omitting it indicates
+            minor prolation. The <code>/</code> character in the sign indicates the cut form of <code>c</code>
+            or <code>o</code>, signifying diminution. The characters MUST appear in this order: <code>c</code> or
+            <code>o</code>, an optional <code>.</code>, an optional cut marker <code>/</code>, and an optional
+            numeric indication, with no spaces between them.
         </p>
         <p>
-            A mensuration sign can include a numerical component as a proportion or augmentation,
-            indicating <em>modus cum tempore</em>. These numerals MUST be either a <code>3</code> or <code>2</code>.
-            These numbers MAY be combined, but MUST be separated by a <code>/</code>.
+            A numeric indication MAY stand alone in CWMN and mensural notation. It MAY also follow
+            <code>c</code> or <code>c/</code> in CWMN, or a mensuration sign in mensural notation, without a
+            separator. In <code>c/3/2</code>, the first slash is part of the sign and the second separates the
+            two integers of the numeric indication.
+        </p>
+        <p>
+            In CWMN, the slashed numerals <code>2/</code> and <code>3/</code> MAY stand alone or follow
+            <code>c</code> or <code>c/</code> without a separator. In <code>c2/</code> the slash belongs to
+            the numeral; in <code>c/2/</code> the first slash belongs to the sign and the second to the
+            numeral. Slashed numerals MUST NOT be used in mensural notation.
+        </p>
+        <p>
+            An alternating time signature MUST consist of two or more complete CWMN time signatures separated by
+            <code>|</code>. The entries are applied in order and the sequence repeats. The separator MUST NOT appear
+            at either end of the sequence or twice in succession. Mensural notation MUST NOT use alternating
+            time signatures.
+        </p>
+        <p>
+            The same time signature syntax applies to the initial time signature and to
+            <a href="#changes-to-staff-definitions">inline time signature changes</a>. The time signature value
+            MUST NOT contain spaces.
         </p>
         <aside class="example" title="Encoding Time Signatures and Mensuration Signs">
             <table class="simple" style="width: 100%">
@@ -680,6 +700,21 @@
                     <td class="notation-result">
                     </td>
                     <td></td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "3",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Standalone numeral in CWMN.</td>
                 </tr>
                 <tr class="notation-example">
                     <td class="notation-code">
@@ -759,7 +794,7 @@
                     </td>
                     <td class="notation-result">
                     </td>
-                    <td>Perfect <em>tempus</em> with modus cum tempore</td>
+                    <td>Imperfect <em>tempus</em> with modus cum tempore</td>
                 </tr>
                 <tr class="notation-example">
                     <td class="notation-code">
@@ -798,19 +833,91 @@
                         <script type="application/json">
                             {
                                 "clef": "G-2",
-                                "timesig": "3/4|4/4",
+                                "timesig": "c6/8",
                                 "data": "",
                                 "version": "pe2"
                             }
                         </script>
-                        <code>3/4|4/4</code>
+                        <code>c6/8</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Common-time sign followed by the numeric indication 6/8.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "c2/",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>c2/</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Common-time sign followed by a slashed 2.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "3/2",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3/2</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Standalone proportion in mensural notation.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "c/3/2",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>c/3/2</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Cut C followed by the numeric indication 3/2.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "C*3",
+                                "timesig": "o./4/3",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>o./4/3</code>
+                    </td>
+                    <td class="notation-result"></td>
+                    <td>Perfect <em>tempus</em> with major prolation and diminution, followed by 4/3.</td>
+                </tr>
+                <tr class="notation-example">
+                    <td class="notation-code">
+                        <script type="application/json">
+                            {
+                                "clef": "G-2",
+                                "timesig": "3/4|4/4|2/4",
+                                "data": "",
+                                "version": "pe2"
+                            }
+                        </script>
+                        <code>3/4|4/4|2/4</code>
                     </td>
                     <td class="notation-result">
                     </td>
-                    <td>
-                        Alternating 3/4 and 4/4 measures. <br />
-                        <i>Not currently supported by Verovio</i>
-                    </td>
+                    <td>A repeating sequence of 3/4, 4/4, and 2/4 measures.</td>
                 </tr>
                 </tbody>
             </table>
@@ -1088,7 +1195,8 @@
                 durations of <code>3</code>, <code>5</code>, or <code>7</code>.
             </p>
             <p>
-                Notes and rests in neume notation MUST NOT be given a duration value, and there is no implied duration.
+                Durations MUST NOT be specified in neume notation, and there is no implied duration. A numeral
+                before a <code>-</code> in neume notation identifies a <a href="#neume-divisions">division</a>.
             </p>
             <aside class="example" title="Encoding a Neume Incipit">
                 <table class="simple" style="width: 100%">
@@ -1527,11 +1635,11 @@
         <section id="single-rests">
             <h4>Rests</h4>
             <p>
-                Single rests are indicated by a hyphen/minus character <code>-</code>. This character
-                MAY be preceded by a <a href="#durations">duration</a> value giving the musical duration of the rest.
-                In CWMN and mensural notation, if the duration is omitted, the rest uses the last specified
-                duration. If none has been specified yet, the rest uses the initial default duration of
-                <code>4</code>.
+                In CWMN and mensural notation, single rests are indicated by a hyphen/minus character
+                <code>-</code>. This character MAY be preceded by a <a href="#durations">duration</a> value
+                giving the musical duration of the rest. If the duration is omitted, the rest uses the last
+                specified duration. If none has been specified yet, the rest uses the initial default duration
+                of <code>4</code>.
             </p>
             <p>
                 A <a href="#fermatas">fermata</a> MAY be added to a rest. When provided, it MUST immediately follow
@@ -1593,14 +1701,85 @@
                     </tbody>
                 </table>
             </aside>
+            <section id="neume-divisions">
+                <h5>Neume Divisions</h5>
+                <p>
+                    In neume notation, <code>-</code> represents a division marking a pause or a boundary
+                    between phrases or sections ([[?LiberUsualis]], pp. xiii–xiv). A numeral MAY immediately
+                    precede <code>-</code> to select the division shown in the table. If the numeral is
+                    omitted, <code>-</code> represents a <em>divisio minima</em>. The numeral identifies the
+                    division and has no duration value.
+                </p>
+                <table class="data">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Division</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><code>-</code> or <code>8-</code></td>
+                        <td><em>Divisio minima</em> (small division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>4-</code></td>
+                        <td><em>Divisio maior</em> (minor division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>2-</code></td>
+                        <td><em>Divisio maxima</em> (major division)</td>
+                    </tr>
+                    <tr>
+                        <td><code>1-</code></td>
+                        <td><em>Divisio finalis</em> (final division)</td>
+                    </tr>
+                    </tbody>
+                    <caption>Division codes in neume notation</caption>
+                </table>
+                <p>
+                    The numeral MUST be one of the values in the table and MUST NOT be dotted.
+                    Each division is encoded independently.
+                </p>
+                <aside class="example" title="Encoding Neume Divisions">
+                    <table class="simple" style="width: 100%">
+                        <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Notation</th>
+                            <th>Remarks</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="notation-example">
+                            <td class="notation-code">
+                                <script type="application/json">
+                                    {
+                                        "clef": "C:3",
+                                        "data": "CD4-EF-G",
+                                        "version": "pe2"
+                                    }
+                                </script>
+                                <code>CD4-EF-G</code>
+                            </td>
+                            <td class="notation-result"></td>
+                            <td>
+                                The <code>4-</code> marks a <em>divisio maior</em>, and the following
+                                <code>-</code> marks a <em>divisio minima</em>.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </aside>
+            </section>
         </section>
     </section>
     <section id="groups">
         <h3>Groups</h3>
         <p>
             A group is a set of notes, rests, or other musical elements connected by a shared notational
-            feature. Some groups, such as beams and tuplets, use opening and closing characters. Others,
-            such as ties and ligatures, use a character to join consecutive elements.
+            feature. Beams, tuplets, and chords use opening and closing characters. A ligature uses a character
+            between consecutive notes. In a tie, the underscore represents both the tie and the end note.
         </p>
         <p>
             A group is nested when it begins and ends inside another group. For example, a beam group within a
@@ -1729,8 +1908,8 @@
                 <code>u</code> character.
             </p>
             <p>
-                A ligature MUST NOT occur between a note and a rest, and MUST NOT occur between a note and a group
-                of notes. (e.g., between a note and a tuplet.) Ligatures also MUST NOT occur within a tuplet.
+                A ligature MUST NOT occur between a note and a rest, or between a note and a group of notes,
+                such as a <a href="#beams">beam group</a> or a <a href="#repeat-group">repeat group</a>.
             </p>
             <p>
                 When a ligature character is used, it MUST be the final modifier, occurring after the pitch name and
@@ -1767,6 +1946,20 @@
                         </td>
                         <td class="notation-result"></td>
                         <td>Ligatures to indicate neume groups</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C:3",
+                                    "data": "CuDuEF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>CuDuEF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>C, D, and E form one ligature group.</td>
                     </tr>
                     <tr class="notation-example">
                         <td class="notation-code">
@@ -1875,7 +2068,7 @@
                 If no tuplet number is provided, a value of <code>3</code> is implied.
             </p>
             <p>
-                Tuplets MUST NOT be used in Neume Notation.
+                Tuplets MUST NOT be used in mensural or neume notation.
             </p>
             <aside class="note" title="Tuplet encoding explained">
                 <p>
@@ -2603,6 +2796,7 @@
                     <tr>
                         <th>Code</th>
                         <th>Notation</th>
+                        <th>Remarks</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -2618,6 +2812,23 @@
                             <code>'2A-//%F-4$xFC ,8B-4-2-/@3/2 '1C2-//</code>
                         </td>
                         <td class="notation-result"></td>
+                        <td>The clef and key signature change together. The time signature changes later.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C:3",
+                                    "data": ",AB'CD%F:3 C,BAG",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>;pe2%C:3 ,AB'CD%F:3 C,BAG</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            After D, <code>%F:3</code> changes the C clef to an F clef on the third line.
+                        </td>
                     </tr>
                     </tbody>
                 </table>
@@ -3074,7 +3285,7 @@
                 <td>Apostrophes indicate higher octaves; commas indicate lower octaves.</td>
             </tr>
             <tr>
-                <td>Single rest</td>
+                <td>Single rest or neume division</td>
                 <td><code>-</code> (dash)</td>
                 <td><a href="#single-rests">Rests</a></td>
                 <td>This character also appears in clef definitions, where it has a different meaning.</td>
@@ -3297,7 +3508,7 @@
             <tr>
                 <td>Tuplets</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-duration-mensural">2</a></sup></td>
+                <td></td>
                 <td></td>
             </tr>
             <tr>
@@ -3380,8 +3591,8 @@
             are prohibited.
         </li>
         <li id="feature-rests-neume">
-            The rest syntax is not explicitly prohibited for Neume notation, but Neume notes have no duration
-            values and no implied duration, so rest duration semantics need clarification.
+            In neume notation, the rest code represents a <a href="#neume-divisions">division</a> without
+            a duration.
         </li>
         <li id="feature-beams-discouraged">
             Beam groups are syntactically available, but the specification discourages their use in Mensural or
