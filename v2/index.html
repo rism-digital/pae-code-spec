@@ -1002,19 +1002,6 @@
             <caption>Order of characters representing a note</caption>
         </table>
         <p>
-            Logical units of different types MAY be nested to represent complex notational features; for example,
-            a beam will contain two or more notes, or a tuplet may be composed of two or more chords. All logical units
-            of the same type MUST be closed before a new one is opened (i.e., no nested groups of the same kind).
-        </p>
-        <aside class="note">
-            <p>
-                There is one exception to this nested groups requirement: A beamed group of notes marked as
-                an <a href="#appoggiatura-groups">appoggiatura group</a> can occur within an outer beam group. This is
-                explained further in the <a href="#appoggiatura-groups">appoggiatura group</a> and <a href="#beams">
-                beams</a> sections.
-            </p>
-        </aside>
-        <p>
             There MUST be no spaces within the musical notation section, except for a space separating a
             <a href="#changes-to-staff-definitions">change of a staff definition</a>, i.e., clef, key signature, or
             time signature, from the music notation that follows the change.
@@ -1860,6 +1847,25 @@
     </section>
     <section id="groups">
         <h3>Groups</h3>
+        <p>
+            A group is a set of notes, rests, or other musical elements connected by a shared notational
+            feature. Beams, tuplets, and chords use opening and closing characters. A ligature uses a character
+            between consecutive notes. In a tie, the underscore represents both the tie and the end note.
+        </p>
+        <p>
+            A group is nested when it begins and ends inside another group. For example, a beam group within a
+            tuplet is nested; the individual notes within the beam are members of the beam group. Groups of different
+            types MAY be nested where permitted by their individual rules. A group MUST NOT contain another group
+            of the same type, except as described below.
+        </p>
+        <aside class="note">
+            <p>
+                There is one exception to this nested groups requirement: A beamed group of notes marked as
+                an <a href="#appoggiatura-groups">appoggiatura group</a> can occur within an outer beam group. This is
+                explained further in the <a href="#appoggiatura-groups">appoggiatura group</a> and <a href="#beams">
+                beams</a> sections.
+            </p>
+        </aside>
         <section id="ties">
             <h4>Ties</h4>
             <p>
