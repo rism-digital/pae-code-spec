@@ -56,6 +56,13 @@
                 },
             ],
             localBiblio: {
+                "Gould2011": {
+                    authors: ["Gould, Elaine"],
+                    title: "Behind Bars: The Definitive Guide to Music Notation",
+                    href: "https://www.behindbarsnotation.co.uk",
+                    publisher: "Faber Music",
+                    rawDate: "2011"
+                },
                 "ScientificPitch": {
                     authors: ["Young, Robert W"],
                     title: "Terminology for Logarithmic Frequency Units",
@@ -1514,10 +1521,10 @@
             <p>
                 In CWMN, an accidental applies to subsequent notes with the same note name and octave
                 within the same measure, unless another accidental is specified for that note name and octave.
-                When a <a href="#ties">tied</a> note crosses a bar line, any accidental that applies to
-                the tied pitch is treated as restated in the second measure. The accidental applies to later
-                notes with the same note name and octave in that measure as well, unless another accidental
-                is specified.
+                When a <a href="#ties">tie</a> crosses a bar line, the end note keeps the sounding pitch of
+                the tied note. The accidental from the previous measure applies only to the tied continuation.
+                To apply that accidental to a later untied note in the new measure, it MUST be restated
+                (see [[?Gould2011]], p. 80).
             </p>
             <p>
                 In mensural and neume notation, an accidental applies to the note on which it is specified and
@@ -1558,7 +1565,6 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "timesig": "2/4",
                                     "data": "bBB/_B",
                                     "version": "pe2"
                                 }
@@ -1567,8 +1573,8 @@
                         </td>
                         <td class="notation-result"></td>
                         <td>
-                            The tie joins the second B-flat to the first note of the next measure.
-                            The flat is treated as restated there, so the final B is also B-flat.
+                            With no key signature, the tied continuation sounds B-flat, and the final B
+                            sounds B-natural.
                         </td>
                     </tr>
                     <tr class="notation-example">
