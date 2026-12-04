@@ -56,6 +56,13 @@
                 },
             ],
             localBiblio: {
+                "Gould2011": {
+                    authors: ["Gould, Elaine"],
+                    title: "Behind Bars: The Definitive Guide to Music Notation",
+                    href: "https://www.behindbarsnotation.co.uk",
+                    publisher: "Faber Music",
+                    rawDate: "2011"
+                },
                 "PAEC1": {
                     title: "Plaine and Easie Code, Version 1",
                     href: "https://plaine-and-easie.info/v1/index.html"
@@ -270,8 +277,8 @@
         </dd>
         <dt><dfn>Sounding Pitch</dfn></dt>
         <dd>
-            The pitch that is heard when the music is performed, which may be different from the
-            pitch is written on the staff.
+            The pitch heard when the music is performed, which may differ from the <a>written pitch</a>.
+            For example, a note written as F sounds F-sharp if an earlier sharp still applies.
         </dd>
         <dt><dfn>Staff</dfn></dt>
         <dd>
@@ -290,8 +297,9 @@
         </dd>
         <dt><dfn>Written Pitch</dfn></dt>
         <dd>
-            The pitch represented by a note as it is written on the staff, which may differ from its pitch
-            when performed.
+            The pitch represented by a note as it is written on the staff, which may differ from its
+            <a>sounding pitch</a>. For example, a note can be written at the F position on the staff without
+            a sharp next to it and still sound F-sharp because an earlier sharp applies.
         </dd>
     </dl>
 </section>
@@ -994,19 +1002,6 @@
             <caption>Order of characters representing a note</caption>
         </table>
         <p>
-            Logical units of different types MAY be nested to represent complex notational features; for example,
-            a beam will contain two or more notes, or a tuplet may be composed of two or more chords. All logical units
-            of the same type MUST be closed before a new one is opened (i.e., no nested groups of the same kind).
-        </p>
-        <aside class="note">
-            <p>
-                There is one exception to this nested groups requirement: A beamed group of notes marked as
-                an <a href="#appoggiatura-groups">appoggiatura group</a> can occur within an outer beam group. This is
-                explained further in the <a href="#appoggiatura-groups">appoggiatura group</a> and <a href="#beams">
-                beams</a> sections.
-            </p>
-        </aside>
-        <p>
             There MUST be no spaces within the musical notation section, except for a space separating a
             <a href="#changes-to-staff-definitions">change of a staff definition</a>, i.e., clef, key signature, or
             time signature, from the music notation that follows the change.
@@ -1618,31 +1613,94 @@
                 <figcaption>Accidental values</figcaption>
             </figure>
             <p>
-                Accidentals MUST be interpreted by their written value, and MUST NOT be interpreted relative
-                to a preceding accidental.
-            </p>
-            <aside class="note">
-                <p>
-                    Specifying a flat accidental on a note that is previously sharpened by an
-                    accidental would have the effect of lowering the <a>sounding pitch</a> by a whole tone,
-                    not a semitone.
-                </p>
-            </aside>
-            <p>
-                Where a note in a <a href="#key-signature">key signature</a> is altered by use of an
-                accidental directly before the note, the <a>written pitch</a> and
-                <a>sounding pitch</a> of the note are those indicated by the accidental.
+                A note without an explicit accidental takes its <a>sounding pitch</a> from its
+                <a>written pitch</a> and the last accidental that still applies to the same note name and octave.
+                If no such accidental applies, the note follows the key signature or, if there is no key
+                signature, uses its natural pitch. An accidental MAY be restated on any note.
             </p>
             <p>
-                A note cannot be altered by the same accidental more than once within the same measure.
+                An accidental specified directly before a note name MUST replace any alteration from an
+                earlier accidental or from the <a href="#key-signature">key signature</a>. The alterations
+                do not combine; For example, in <code>bExE</code>, the second note sounds E-sharp, not E-natural.
             </p>
-            <aside class="note">
-                <p>
-                    Accidentals in Plaine and Easie follow the established convention in music notation writing that
-                    alterations to a note within a measure do not require the accidental to be restated. This is also
-                    reflected in the encoding, where notes are not required to restate the accidental for subsequent
-                    notes in a measure with the same note name.
-                </p>
+            <p>
+                In CWMN, an accidental applies to subsequent notes with the same note name and octave
+                within the same measure, unless another accidental is specified for that note name and octave.
+                When a <a href="#ties">tie</a> crosses a bar line, the end note keeps the sounding pitch of
+                the tied note. The accidental from the previous measure applies only to the tied continuation.
+                To apply that accidental to a later untied note in the new measure, it MUST be restated
+                (see [[?Gould2011]], p. 80).
+            </p>
+            <p>
+                In mensural and neume notation, an accidental applies to the note on which it is specified and
+                to immediately following notes with the same note name and octave, unless another accidental
+                is specified. When a note with a different name or octave intervenes, the earlier accidental
+                no longer applies and MUST be restated if needed again.
+            </p>
+            <aside class="example" title="Encoding Accidentals">
+                <table class="simple" style="width: 100%">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Notation</th>
+                        <th>Remarks</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "2/4",
+                                    "data": "xFF/F",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFF/F</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In CWMN with no key signature, both Fs in the first measure are F-sharp.
+                            The sharp no longer applies after the bar line, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "bBB/_B",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>bBB/_B</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            With no key signature, the tied continuation sounds B-flat, and the final B
+                            sounds B-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C*3",
+                                    "data": "xFFEF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFFEF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In mensural notation with no key signature, the first two Fs are F-sharp.
+                            The sharp no longer applies after the intervening E, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </aside>
         </section>
         <section id="single-rests">
@@ -1789,6 +1847,25 @@
     </section>
     <section id="groups">
         <h3>Groups</h3>
+        <p>
+            A group is a set of notes, rests, or other musical elements connected by a shared notational
+            feature. Beams, tuplets, and chords use opening and closing characters. A ligature uses a character
+            between consecutive notes. In a tie, the underscore represents both the tie and the end note.
+        </p>
+        <p>
+            A group is nested when it begins and ends inside another group. For example, a beam group within a
+            tuplet is nested; the individual notes within the beam are members of the beam group. Groups of different
+            types MAY be nested where permitted by their individual rules. A group MUST NOT contain another group
+            of the same type, except as described below.
+        </p>
+        <aside class="note">
+            <p>
+                There is one exception to this nested groups requirement: A beamed group of notes marked as
+                an <a href="#appoggiatura-groups">appoggiatura group</a> can occur within an outer beam group. This is
+                explained further in the <a href="#appoggiatura-groups">appoggiatura group</a> and <a href="#beams">
+                beams</a> sections.
+            </p>
+        </aside>
         <section id="ties">
             <h4>Ties</h4>
             <p>
@@ -2106,6 +2183,10 @@
                     </div>
                     <div class="rendered-notation" style="text-align: center"></div>
                 </div>
+                <p>
+                    For examples of how tuplet values and ratios are commonly written and calculated, see
+                    [[?Gould2011]], pp. 203–209.
+                </p>
             </aside>
             <aside class="example" title="Encoding Tuplets">
                 <table class="simple" style="width: 100%">
@@ -2992,6 +3073,27 @@
     <p>
         This section specifies structured representations for the Plaine and Easie Code.
     </p>
+    <section id="versioning">
+        <h3>Versioning</h3>
+        <p>
+            The version of the Plaine and Easie Code defined by this specification is identified by the string
+            <code>pe2</code>. Every Version 2 encoding MUST include this identifier in the location
+            specified for its representation format.
+        </p>
+        <p>
+            The identifier <code>pe</code> identifies a Version 1 encoding [[!PAEC1]]. Version 1 did not define a
+            version-specific identifier, so this will likely be absent on these encodings.
+            This specification, and subsequent ones, use numbered version identifiers which consist of the lowercase
+            letters <code>pe</code> followed by a decimal integer of 2 or greater. The integer identifies the
+            applicable version; for example, pe3 is reserved to identify a possible future Version 3.
+        </p>
+        <p>
+            If the identifier is absent or neither <code>pe</code> nor a numbered version identifier, the applicable
+            version is Version 1. If the application supports the applicable version, it MUST interpret the encoding
+            according to that version. Otherwise, it MUST report that version as unsupported and MUST NOT attempt to
+            interpret the encoding according to a different version.
+        </p>
+    </section>
     <section id="character-encodings">
         <h3>Character Encodings</h3>
         <p>
@@ -3008,9 +3110,45 @@
         </p>
         <aside class="note">
             <p>
-                Although alternate character encodings for ASCII are permitted, care should
-                be taken that these encodings are "unescaped" correctly before the incipit
-                is processed.
+                Before interpreting an incipit, decode any escapes or character references according
+                to the rules of the format that introduced them. For example, when JSON is embedded
+                in an HTML attribute, the HTML parser resolves the attribute's character references
+                before the resulting text is parsed as JSON.
+            </p>
+        </aside>
+        <aside class="example" title="A JSON representation embedded in HTML">
+            <p>
+                In this example, each apostrophe in the incipit's octave indicator is written
+                as the HTML named character reference <code>&amp;apos;</code>.
+            </p>
+            <pre><code>&lt;div data-incipit='{
+    "clef": "G-2",
+    "data": "4&amp;apos;&amp;apos;A",
+    "version": "pe2"
+}'&gt;&lt;/div&gt;</code></pre>
+            <p>
+                The HTML parser resolves the character references when it reads the attribute.
+                The resulting attribute value is the JSON text below.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "data": "4''A",
+    "version": "pe2"
+}</code></pre>
+        </aside>
+        <aside class="example" title="Escape sequences in a JSON representation">
+            <p>
+                A double quotation mark inside a JSON string is written as <code>\"</code>.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "keysig": "bB",
+    "data": "3,G",
+    "label": "Op. 7, No. 2 (\"Moonlight\" Sonata)",
+    "version": "pe2"
+}</code></pre>
+            <p>
+                After JSON parsing, the <code>label</code> value is <code>A "trip" through a door</code>.
             </p>
         </aside>
     </section>
@@ -3025,15 +3163,15 @@
         </p>
         <p>
             In both systems, the <code>$2</code> subfield indicates the coding system used for the
-            incipit. This code MUST be <code>pe2</code> for Version 2 of the Plaine and Easie Code. If <code>$2</code>
-            is omitted, or if the value of <code>$2</code> is <code>pe</code>, then the values in the field
-            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]].
+            incipit. For an incipit already identified as Plaine and Easie, interpret <code>$2</code>
+            according to <a href="#versioning">Versioning</a>. A code that identifies another encoding
+            system MUST NOT be interpreted as a Plaine and Easie version identifier.
         </p>
         <aside class="note">
             <p>
-                The acceptance of the code <code>pe2</code> for MARC21 and UNIMARC subfield <code>$2</code>
-                is dependent on the ratification of this code by the respective committees. Until this value
-                has been ratified, it is recommended that systems continue supporting Version 1 of the code.
+                Use of the Version 2 identifier in MARC21 and UNIMARC subfield <code>$2</code> depends on
+                ratification by the respective committees. Until the identifier has been ratified, it is
+                recommended that systems continue supporting Version 1 of the code.
             </p>
             <p>
                 This note will be removed when this code has been formally accepted by these standards.
@@ -3101,13 +3239,14 @@
             those listed above, but they MUST be ignored for the purposes of interpreting the Plaine and Easie Code.
         </p>
         <p>
-            The field value MUST immediately follow the colon in the field identifier. The field value MUST NOT
-            contain any characters that are not part of the value itself; for example, the value must not be
-            enclosed in quotation marks.
+            When present, a field value MUST immediately follow the colon in the field identifier. The field value
+            MUST NOT contain any characters that are not part of the value itself; for example, do not enclose the
+            value in quotation marks unless they are part of the value.
         </p>
         <p>
-            Two fields MUST be present in the encoding: <code>@clef</code> and <code>@data</code>. All other
-            fields MAY be present.
+            The <code>@clef</code> and <code>@data</code> fields MUST be present. If the encoding conforms to Version
+            2 of the PAEC, the <code>@version</code> MUST be present. The <code>@keysig</code>, <code>@timesig</code>,
+            and <code>@end</code> fields MAY be present.
         </p>
         <p>
             The <code>@end</code> field MAY be provided. If provided, it MUST be the final field in the list of fields.
@@ -3117,12 +3256,7 @@
             but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <p>
-            The <code>@version</code> identifier MUST be present for encodings that conform to version 2 of the
-            specification, and the value of the <code>@version</code> identifier MUST be <code>pe2</code>. If
-            a <code>@version</code> identifier is not specified, or if any other value other than
-            <code>pe2</code> is found in the <code>@version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
-            used to identify those encodings.
+            The <code>@version</code> field carries the <a href="#versioning">version identifier</a>.
         </p>
         <aside class="example" title="Multi-line text with field delimiters">
             <pre>
@@ -3149,11 +3283,16 @@
             ignored for the purposes of interpreting the Plaine and Easie Code.
         </p>
         <p>
-            Two keys MUST be present in the encoding: <code>clef</code> and <code>data</code>.
+            The values of the keys defined by this specification MUST be JSON strings.
         </p>
         <p>
-            The <code>label</code> key MAY be provided. The value of the <code>label</code> key MUST NOT contain a
-            newline character, but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
+            The <code>clef</code> and <code>data</code> fields MUST be present. If the encoding conforms to Version
+            2 of the PAEC, the <code>version</code> MUST be present. The <code>keysig</code>, <code>timesig</code>,
+            and <code>label</code> fields MAY be present.
+        </p>
+        <p>
+            The value of the <code>label</code> key MUST NOT contain a newline character, but MAY contain any
+            ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <aside class="note">
             <p>
@@ -3165,12 +3304,7 @@
             </p>
         </aside>
         <p>
-            The <code>version</code> key MUST be present for encodings that conform to version 2 of the
-            specification, and the value of the <code>version</code> key MUST be <code>pe2</code>. If
-            a <code>version</code> key is not specified, or if any other value other than
-            <code>pe2</code> is found in the <code>version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
-            used to identify those encodings.
+            The <code>version</code> key carries the <a href="#versioning">version identifier</a>.
         </p>
         <aside class="example" title="JavaScript Object Notation (JSON)">
             <pre>
@@ -3191,12 +3325,13 @@
             Plaine and Easie Code can be represented in a single, continuous line of text.
         </p>
         <p>
-            This line MUST start with the string <code>;pe2</code> for incipits that
-            conform to Version 2 of the specification. Encodings that conform to an older version of the
-            specification MUST NOT contain a version identifier.
+            For Version 2, the line MUST start with a semicolon <code>;</code> immediately followed by the
+            <a href="#versioning">version identifier</a>. To determine the version, read any identifier
+            between the opening semicolon and the <code>%</code> that introduces the clef. A line that
+            starts with the clef declaration has no version identifier.
         </p>
         <p>
-            Following the version declaration, the line MUST continue with a declaration of the clef.
+            For Version 2, the clef declaration MUST immediately follow the version identifier.
             The format of the clef declaration follows the same format for an inline change of clef;
             that is, the clef declaration starts with the percent character <code>%</code>.
         </p>
@@ -3211,7 +3346,7 @@
             declarations MUST NOT themselves be separated by a space character.
         </p>
         <p>
-            The rest of the line of text follows the format for the music notation.
+            The rest of the line of text follows the format for encoded music notation.
             Further changes to the clef, key signature, and time signature are permitted as normal.
         </p>
         <aside class="note">
