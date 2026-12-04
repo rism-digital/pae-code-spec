@@ -56,6 +56,13 @@
                 },
             ],
             localBiblio: {
+                "Gould2011": {
+                    authors: ["Gould, Elaine"],
+                    title: "Behind Bars: The Definitive Guide to Music Notation",
+                    href: "https://www.behindbarsnotation.co.uk",
+                    publisher: "Faber Music",
+                    rawDate: "2011"
+                },
                 "PAEC1": {
                     title: "Plaine and Easie Code, Version 1",
                     href: "https://plaine-and-easie.info/v1/index.html"
@@ -270,8 +277,8 @@
         </dd>
         <dt><dfn>Sounding Pitch</dfn></dt>
         <dd>
-            The pitch that is heard when the music is performed, which may be different from the
-            pitch is written on the staff.
+            The pitch heard when the music is performed, which may differ from the <a>written pitch</a>.
+            For example, a note written as F sounds F-sharp if an earlier sharp still applies.
         </dd>
         <dt><dfn>Staff</dfn></dt>
         <dd>
@@ -290,8 +297,9 @@
         </dd>
         <dt><dfn>Written Pitch</dfn></dt>
         <dd>
-            The pitch represented by a note as it is written on the staff, which may differ from its pitch
-            when performed.
+            The pitch represented by a note as it is written on the staff, which may differ from its
+            <a>sounding pitch</a>. For example, a note can be written at the F position on the staff without
+            a sharp next to it and still sound F-sharp because an earlier sharp applies.
         </dd>
     </dl>
 </section>
@@ -1618,31 +1626,94 @@
                 <figcaption>Accidental values</figcaption>
             </figure>
             <p>
-                Accidentals MUST be interpreted by their written value, and MUST NOT be interpreted relative
-                to a preceding accidental.
-            </p>
-            <aside class="note">
-                <p>
-                    Specifying a flat accidental on a note that is previously sharpened by an
-                    accidental would have the effect of lowering the <a>sounding pitch</a> by a whole tone,
-                    not a semitone.
-                </p>
-            </aside>
-            <p>
-                Where a note in a <a href="#key-signature">key signature</a> is altered by use of an
-                accidental directly before the note, the <a>written pitch</a> and
-                <a>sounding pitch</a> of the note are those indicated by the accidental.
+                A note without an explicit accidental takes its <a>sounding pitch</a> from its
+                <a>written pitch</a> and the last accidental that still applies to the same note name and octave.
+                If no such accidental applies, the note follows the key signature or, if there is no key
+                signature, uses its natural pitch. An accidental MAY be restated on any note.
             </p>
             <p>
-                A note cannot be altered by the same accidental more than once within the same measure.
+                An accidental specified directly before a note name MUST replace any alteration from an
+                earlier accidental or from the <a href="#key-signature">key signature</a>. The alterations
+                do not combine; For example, in <code>bExE</code>, the second note sounds E-sharp, not E-natural.
             </p>
-            <aside class="note">
-                <p>
-                    Accidentals in Plaine and Easie follow the established convention in music notation writing that
-                    alterations to a note within a measure do not require the accidental to be restated. This is also
-                    reflected in the encoding, where notes are not required to restate the accidental for subsequent
-                    notes in a measure with the same note name.
-                </p>
+            <p>
+                In CWMN, an accidental applies to subsequent notes with the same note name and octave
+                within the same measure, unless another accidental is specified for that note name and octave.
+                When a <a href="#ties">tie</a> crosses a bar line, the end note keeps the sounding pitch of
+                the tied note. The accidental from the previous measure applies only to the tied continuation.
+                To apply that accidental to a later untied note in the new measure, it MUST be restated
+                (see [[?Gould2011]], p. 80).
+            </p>
+            <p>
+                In mensural and neume notation, an accidental applies to the note on which it is specified and
+                to immediately following notes with the same note name and octave, unless another accidental
+                is specified. When a note with a different name or octave intervenes, the earlier accidental
+                no longer applies and MUST be restated if needed again.
+            </p>
+            <aside class="example" title="Encoding Accidentals">
+                <table class="simple" style="width: 100%">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Notation</th>
+                        <th>Remarks</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "timesig": "2/4",
+                                    "data": "xFF/F",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFF/F</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In CWMN with no key signature, both Fs in the first measure are F-sharp.
+                            The sharp no longer applies after the bar line, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "bBB/_B",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>bBB/_B</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            With no key signature, the tied continuation sounds B-flat, and the final B
+                            sounds B-natural.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "C*3",
+                                    "data": "xFFEF",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>xFFEF</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            In mensural notation with no key signature, the first two Fs are F-sharp.
+                            The sharp no longer applies after the intervening E, so the last F is F-natural.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </aside>
         </section>
         <section id="single-rests">
