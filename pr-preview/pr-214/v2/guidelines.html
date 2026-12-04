@@ -292,13 +292,29 @@
                 bars or 6 non-repeated notes.
             </p>
             <p>
-                If the instrument is a transposing instrument, you may enter it
-                at notated pitch or at sounding pitch.
+                If the music is written for a transposing instrument, encode the incipit at sounding pitch.
             </p>
         </section>
 
         <section>
             <h2>Specific Guidelines for Musical Figures</h2>
+            <section>
+                <h3>Accidentals</h3>
+                <p>
+                    Choose the <a href="index.html#accidentals">accidental code</a> that reflects the pitch
+                    indicated by the source. Read the sign in context, taking the key signature and any
+                    preceding accidentals into account. If the cataloger considers it important to document
+                    the original notation, explain the normalization in an incipit note: record the sign
+                    that appears in the source and then how it was encoded.
+                </p>
+                <aside class="example" title="A Sharp Sign Used to Cancel a Flat">
+                    <p>
+                        Some sources use a sharp sign where modern notation uses a natural. For example, if
+                        the key signature has B-flat and a sharp sign before B cancels the flat, encode that
+                        note as <code>nB</code>. In Plaine and Easie, <code>xB</code> would indicate B-sharp.
+                    </p>
+                </aside>
+            </section>
             <section>
                 <h3>Chords</h3>
                 <p>
@@ -346,9 +362,8 @@
                 <p>
                     For example, supplying note durations in neume notation are not permitted, since
                     neumes themselves do not explicitly carry indications of duration. Likewise,
-                    choosing mensural notation limits the use of time signatures to proportion signs only, and
-                    adding bar lines will trigger renderers to show a warning indicating that mensural
-                    notation does not use measures.
+                    mensural notation uses <a href="index.html#time-signature">mensuration signs and numeric
+                    indications</a>, and the specification discourages the use of bar lines.
                 </p>
                 <p>
                     In general, and in keeping with the goal of melodic identification, these notation types
