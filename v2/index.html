@@ -3115,6 +3115,26 @@
                 is processed.
             </p>
         </aside>
+        <aside class="example" title="A JSON representation embedded in HTML">
+            <p>
+                In this example, each apostrophe in the incipit's octave indicator is written
+                as the HTML named character reference <code>&amp;apos;</code>.
+            </p>
+            <pre><code>&lt;div data-incipit='{
+    "clef": "G-2",
+    "data": "4&amp;apos;&amp;apos;A",
+    "version": "pe2"
+}'&gt;&lt;/div&gt;</code></pre>
+            <p>
+                The HTML parser resolves the character references when it reads the attribute.
+                The resulting attribute value is the JSON text below.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "data": "4''A",
+    "version": "pe2"
+}</code></pre>
+        </aside>
     </section>
     <section>
         <h3>MARC21 and UNIMARC</h3>
