@@ -3110,9 +3110,10 @@
         </p>
         <aside class="note">
             <p>
-                Although alternate character encodings for ASCII are permitted, care should
-                be taken that these encodings are "unescaped" correctly before the incipit
-                is processed.
+                Before interpreting an incipit, decode any escapes or character references according
+                to the rules of the format that introduced them. For example, when JSON is embedded
+                in an HTML attribute, the HTML parser resolves the attribute's character references
+                before the resulting text is parsed as JSON.
             </p>
         </aside>
         <aside class="example" title="A JSON representation embedded in HTML">
@@ -3134,6 +3135,21 @@
     "data": "4''A",
     "version": "pe2"
 }</code></pre>
+        </aside>
+        <aside class="example" title="Escape sequences in a JSON representation">
+            <p>
+                A double quotation mark inside a JSON string is written as <code>\"</code>.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "keysig": "bB",
+    "data": "3,G",
+    "label": "Op. 7, No. 2 (\"Moonlight\" Sonata)",
+    "version": "pe2"
+}</code></pre>
+            <p>
+                After JSON parsing, the <code>label</code> value is <code>A "trip" through a door</code>.
+            </p>
         </aside>
     </section>
     <section>
