@@ -3073,6 +3073,27 @@
     <p>
         This section specifies structured representations for the Plaine and Easie Code.
     </p>
+    <section id="versioning">
+        <h3>Versioning</h3>
+        <p>
+            The version of the Plaine and Easie Code defined by this specification is identified by the string
+            <code>pe2</code>. Every Version 2 encoding MUST include this identifier in the location
+            specified for its representation format.
+        </p>
+        <p>
+            The identifier <code>pe</code> identifies a Version 1 encoding [[!PAEC1]]. Version 1 did not define a
+            version-specific identifier, so this will likely be absent on these encodings.
+            This specification, and subsequent ones, use numbered version identifiers which consist of the lowercase
+            letters <code>pe</code> followed by a decimal integer of 2 or greater. The integer identifies the
+            applicable version; for example, pe3 is reserved to identify a possible future Version 3.
+        </p>
+        <p>
+            If the identifier is absent or neither <code>pe</code> nor a numbered version identifier, the applicable
+            version is Version 1. If the application supports the applicable version, it MUST interpret the encoding
+            according to that version. Otherwise, it MUST report that version as unsupported and MUST NOT attempt to
+            interpret the encoding according to a different version.
+        </p>
+    </section>
     <section id="character-encodings">
         <h3>Character Encodings</h3>
         <p>
@@ -3089,9 +3110,45 @@
         </p>
         <aside class="note">
             <p>
-                Although alternate character encodings for ASCII are permitted, care should
-                be taken that these encodings are "unescaped" correctly before the incipit
-                is processed.
+                Before interpreting an incipit, decode any escapes or character references according
+                to the rules of the format that introduced them. For example, when JSON is embedded
+                in an HTML attribute, the HTML parser resolves the attribute's character references
+                before the resulting text is parsed as JSON.
+            </p>
+        </aside>
+        <aside class="example" title="A JSON representation embedded in HTML">
+            <p>
+                In this example, each apostrophe in the incipit's octave indicator is written
+                as the HTML named character reference <code>&amp;apos;</code>.
+            </p>
+            <pre><code>&lt;div data-incipit='{
+    "clef": "G-2",
+    "data": "4&amp;apos;&amp;apos;A",
+    "version": "pe2"
+}'&gt;&lt;/div&gt;</code></pre>
+            <p>
+                The HTML parser resolves the character references when it reads the attribute.
+                The resulting attribute value is the JSON text below.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "data": "4''A",
+    "version": "pe2"
+}</code></pre>
+        </aside>
+        <aside class="example" title="Escape sequences in a JSON representation">
+            <p>
+                A double quotation mark inside a JSON string is written as <code>\"</code>.
+            </p>
+            <pre><code>{
+    "clef": "G-2",
+    "keysig": "bB",
+    "data": "3,G",
+    "label": "Op. 7, No. 2 (\"Moonlight\" Sonata)",
+    "version": "pe2"
+}</code></pre>
+            <p>
+                After JSON parsing, the <code>label</code> value is <code>A "trip" through a door</code>.
             </p>
         </aside>
     </section>
@@ -3106,15 +3163,15 @@
         </p>
         <p>
             In both systems, the <code>$2</code> subfield indicates the coding system used for the
-            incipit. This code MUST be <code>pe2</code> for Version 2 of the Plaine and Easie Code. If <code>$2</code>
-            is omitted, or if the value of <code>$2</code> is <code>pe</code>, then the values in the field
-            MUST be interpreted as conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]].
+            incipit. For an incipit already identified as Plaine and Easie, interpret <code>$2</code>
+            according to <a href="#versioning">Versioning</a>. A code that identifies another encoding
+            system MUST NOT be interpreted as a Plaine and Easie version identifier.
         </p>
         <aside class="note">
             <p>
-                The acceptance of the code <code>pe2</code> for MARC21 and UNIMARC subfield <code>$2</code>
-                is dependent on the ratification of this code by the respective committees. Until this value
-                has been ratified, it is recommended that systems continue supporting Version 1 of the code.
+                Use of the Version 2 identifier in MARC21 and UNIMARC subfield <code>$2</code> depends on
+                ratification by the respective committees. Until the identifier has been ratified, it is
+                recommended that systems continue supporting Version 1 of the code.
             </p>
             <p>
                 This note will be removed when this code has been formally accepted by these standards.
@@ -3182,13 +3239,14 @@
             those listed above, but they MUST be ignored for the purposes of interpreting the Plaine and Easie Code.
         </p>
         <p>
-            The field value MUST immediately follow the colon in the field identifier. The field value MUST NOT
-            contain any characters that are not part of the value itself; for example, the value must not be
-            enclosed in quotation marks.
+            When present, a field value MUST immediately follow the colon in the field identifier. The field value
+            MUST NOT contain any characters that are not part of the value itself; for example, do not enclose the
+            value in quotation marks unless they are part of the value.
         </p>
         <p>
-            Two fields MUST be present in the encoding: <code>@clef</code> and <code>@data</code>. All other
-            fields MAY be present.
+            The <code>@clef</code> and <code>@data</code> fields MUST be present. If the encoding conforms to Version
+            2 of the PAEC, the <code>@version</code> MUST be present. The <code>@keysig</code>, <code>@timesig</code>,
+            and <code>@end</code> fields MAY be present.
         </p>
         <p>
             The <code>@end</code> field MAY be provided. If provided, it MUST be the final field in the list of fields.
@@ -3198,12 +3256,7 @@
             but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <p>
-            The <code>@version</code> identifier MUST be present for encodings that conform to version 2 of the
-            specification, and the value of the <code>@version</code> identifier MUST be <code>pe2</code>. If
-            a <code>@version</code> identifier is not specified, or if any other value other than
-            <code>pe2</code> is found in the <code>@version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
-            used to identify those encodings.
+            The <code>@version</code> field carries the <a href="#versioning">version identifier</a>.
         </p>
         <aside class="example" title="Multi-line text with field delimiters">
             <pre>
@@ -3230,11 +3283,16 @@
             ignored for the purposes of interpreting the Plaine and Easie Code.
         </p>
         <p>
-            Two keys MUST be present in the encoding: <code>clef</code> and <code>data</code>.
+            The values of the keys defined by this specification MUST be JSON strings.
         </p>
         <p>
-            The <code>label</code> key MAY be provided. The value of the <code>label</code> key MUST NOT contain a
-            newline character, but MAY contain any ASCII Graphic Character, as defined in [[!RFC20]].
+            The <code>clef</code> and <code>data</code> fields MUST be present. If the encoding conforms to Version
+            2 of the PAEC, the <code>version</code> MUST be present. The <code>keysig</code>, <code>timesig</code>,
+            and <code>label</code> fields MAY be present.
+        </p>
+        <p>
+            The value of the <code>label</code> key MUST NOT contain a newline character, but MAY contain any
+            ASCII Graphic Character, as defined in [[!RFC20]].
         </p>
         <aside class="note">
             <p>
@@ -3246,12 +3304,7 @@
             </p>
         </aside>
         <p>
-            The <code>version</code> key MUST be present for encodings that conform to version 2 of the
-            specification, and the value of the <code>version</code> key MUST be <code>pe2</code>. If
-            a <code>version</code> key is not specified, or if any other value other than
-            <code>pe2</code> is found in the <code>version</code> field, the incipit MUST be interpreted as
-            conforming to Version 1 of the Plaine and Easie Code [[!PAEC1]]. A value of <code>pe</code> MAY be
-            used to identify those encodings.
+            The <code>version</code> key carries the <a href="#versioning">version identifier</a>.
         </p>
         <aside class="example" title="JavaScript Object Notation (JSON)">
             <pre>
@@ -3272,12 +3325,13 @@
             Plaine and Easie Code can be represented in a single, continuous line of text.
         </p>
         <p>
-            This line MUST start with the string <code>;pe2</code> for incipits that
-            conform to Version 2 of the specification. Encodings that conform to an older version of the
-            specification MUST NOT contain a version identifier.
+            For Version 2, the line MUST start with a semicolon <code>;</code> immediately followed by the
+            <a href="#versioning">version identifier</a>. To determine the version, read any identifier
+            between the opening semicolon and the <code>%</code> that introduces the clef. A line that
+            starts with the clef declaration has no version identifier.
         </p>
         <p>
-            Following the version declaration, the line MUST continue with a declaration of the clef.
+            For Version 2, the clef declaration MUST immediately follow the version identifier.
             The format of the clef declaration follows the same format for an inline change of clef;
             that is, the clef declaration starts with the percent character <code>%</code>.
         </p>
@@ -3292,7 +3346,7 @@
             declarations MUST NOT themselves be separated by a space character.
         </p>
         <p>
-            The rest of the line of text follows the format for the music notation.
+            The rest of the line of text follows the format for encoded music notation.
             Further changes to the clef, key signature, and time signature are permitted as normal.
         </p>
         <aside class="note">
