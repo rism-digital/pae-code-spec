@@ -210,37 +210,25 @@
                 </p>
             </section>
             <section>
-                <h3>Grace Notes (Appoggiaturas or Acciaccaturas)</h3>
+                <h3>Grace Notes (Appoggiaturas and Acciaccaturas)</h3>
                 <p>
-                    In the previous version of the Plaine and Easie Code, accurate encoding of appoggiaturas, and
-                    acciaccaturas depended on the encoder's ability to accurately tell these apart. Unfortunately,
-                    a long history of musical practice, individual composers' interpretations, and even scribal
-                    practices means that accurately determining whether any given note was one or the other led to
-                    misapplications of the encoding rules.
+                    Version 1 used different codes for acciaccaturas (<code>g</code>) and appoggiaturas
+                    (<code>q</code> for a single note, <code>qq ... r</code> for a group). This required encoders
+                    to first identify the function of the ornament before encoding it. However, the distinction is not
+                    always clear from the notation, since conventions varied across periods, composers, and scribes.
+                    Acciaccaturas could be written with or without a slashed stem, and we identified several cases
+                    of multi-note acciaccaturas.
                 </p>
                 <p>
-                    Given that the primary purpose of the Plaine and Easie Code, it was felt that capturing the
-                    visual appearance of the ornament in the source was more important than assigning a given ornament
-                    a specific type. The encoding of ornaments was accordingly re-worked to avoid the need to
-                    determine the type of ornament, and instead focus on the visual elements of the ornament in the
-                    source.
+                    Version 2 makes no distinction between these two functions, preferring the generic term "grace notes".
+                    Encoders can now record what appears in the source without making assumptions about how the ornament
+                    is meant to be performed. Tne new encoding method is designed to accommodate both slashed and unslashed
+                    single and multi-note ornaments, which brings more flexibility while also making it easier to encode.
                 </p>
                 <p>
-                    This does not prevent the code from recording visual features traditionally associated with
-                    acciaccaturas and appoggiaturas. What has changed is that an encoder no longer has to determine an
-                    ornament's performance type before encoding it.
-                </p>
-                <p>
-                    These ornament notes are now described primarily with the generic term "grace note." Grace notes
-                    are now encoded in two main ways: Single grace notes have a <code>g</code> modifier, while multiple
-                    grace notes are encoded in a grace note group, <code>q ... r</code>. The optional
-                    <code>s</code> immediately follows <code>g</code> or <code>q</code>: it indicates a slashed
-                    stem for a single or unbeamed group, or a slash through each beamed portion of a group.
-                </p>
-                <p>
-                    This is different from the previous version of the Plaine and Easie Code, where the <code>g</code>
-                    was reserved exclusively for an acciaccatura, the <code>q</code> for single-note appoggiaturas,
-                    and the <code>qq ... r</code> group was for multiple appoggiaturas.
+                    A single grace note is now marked with <code>g</code> and a group with <code>gg ... r</code>.
+                    An optional <code>s</code> immediately after <code>g</code> or <code>gg</code> marks a slash
+                    through the stem of a single note or through the beam of a group.
                 </p>
             </section>
         </section>
