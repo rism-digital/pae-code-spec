@@ -2131,10 +2131,11 @@
                 names, octaves, durations, and accidentals.
             </p>
             <p>
-                A single grace note or grace note group MUST be followed immediately by the non-grace
-                <a href="#note-names">note</a> or <a href="#chords">chord</a> it ornaments, with no intervening
-                notation. A chord MAY be ornamented by grace notes. Chords MUST NOT be encoded as a grace
-                note or appear inside a grace note group.
+                A single grace note or grace note group MUST ornament a non-grace <a href="#note-names">note</a>
+                or <a href="#chords">chord</a>. The non-grace note or chord MUST be the next note or chord
+                in the encoded sequence. It MAY be part of a beam or tuplet group, and it MAY appear as the first
+                note or chord in a new measure. Chords MUST NOT be encoded as a grace note or appear inside a
+                grace note group.
             </p>
             <p>
                 The character <code>s</code> indicates a slashed stem. The <code>s</code> MUST immediately
@@ -2203,6 +2204,20 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
+                                    "data": "gA{8BC}",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>gA{8BC}</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>A grace note that ornaments the first note of the beam group</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
                                     "data": "gg''DCrD",
                                     "version": "pe2"
                                 }
@@ -2211,6 +2226,20 @@
                         </td>
                         <td class="notation-result"></td>
                         <td>Two-note grace group ornamenting <code>D</code></td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "ggABr/C",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>ggABr/C</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>A grace note group that ornaments the first note of the next measure</td>
                     </tr>
                     <tr class="notation-example">
                         <td class="notation-code">
