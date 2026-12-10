@@ -782,8 +782,7 @@
                     <td class="notation-result">
                     </td>
                     <td>
-                        Alternating 3/4 and 4/4 measures. <br />
-                        <i>Not currently supported by Verovio</i>
+                        Alternating 3/4 and 4/4 measures.
                     </td>
                 </tr>
                 </tbody>
@@ -826,7 +825,7 @@
             <tbody>
                 <tr>
                     <td>Grace Notes</td>
-                    <td><code>g[s]? | q[s]? ... r</code></td>
+                    <td><code>g[s]? | gg[s]? ... r</code></td>
                     <td>Optional</td>
                     <td>When specified, MUST precede all other characters.</td>
                 </tr>
@@ -2140,12 +2139,12 @@
             </p>
             <h5 id="grace-note-groups">Grace Note Groups</h5>
             <p>
-                A grace note group begins with <code>q</code> and ends with <code>r</code>. A group MUST contain at
+                A grace note group begins with <code>gg</code> and ends with <code>r</code>. A group MUST contain at
                 least two notes. Grace note groups MUST be followed by a <a href="#note-names">note</a>.
             </p>
             <p>
                 The optional character <code>s</code> indicates slashed stems within the group, and MUST immediately
-                follow the <code>q</code>.
+                follow the <code>gg</code>.
             </p>
             <aside class="note">
                 <p>
@@ -3083,7 +3082,7 @@
             </tr>
             <tr>
                 <td>Grace-note group delimiters</td>
-                <td><code>q</code> <code>r</code></td>
+                <td><code>gg</code> <code>r</code></td>
                 <td><a href="#grace-note-groups">Grace note groups</a></td>
                 <td>Mark the beginning and end of a grace-note group.</td>
             </tr>
@@ -3091,7 +3090,7 @@
                 <td>Slashed grace-note modifier</td>
                 <td><code>s</code></td>
                 <td><a href="#grace-notes">Grace notes</a></td>
-                <td>Immediately follows <code>g</code> or <code>q</code> and indicates slashed stems; beamed group members use a slashed beam.</td>
+                <td>Immediately follows <code>g</code> or <code>gg</code> and indicates slashed stems; beamed group members use a slashed beam.</td>
             </tr>
             <tr>
                 <td>Bar lines</td>
