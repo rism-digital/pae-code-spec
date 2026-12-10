@@ -869,8 +869,8 @@
         <aside class="note">
             <p>
                 There is one exception to this nested groups requirement: A beamed group of notes marked as
-                an <a href="#grace-note-groups">grace note group</a> can occur within an outer beam group. This is
-                explained further in the <a href="#grace-note-groups">grace note group</a> and <a href="#beams">
+                an <a href="#grace-notes">grace note group</a> can occur within an outer beam group. This is
+                explained further in the <a href="#grace-notes">grace note group</a> and <a href="#beams">
                 beams</a> sections.
             </p>
         </aside>
@@ -1738,7 +1738,7 @@
             </p>
             <p>
                 Beam groups start with an opening brace <code>{</code>, and end with a closing brace, <code>}</code>.
-                Nested beam groups MUST NOT occur, except as part of a <a href="#grace-note-groups">grace note
+                Nested beam groups MUST NOT occur, except as part of a <a href="#grace-notes">grace note
                 group</a>.
             </p>
             <p>
@@ -2126,8 +2126,8 @@
                 grace note MAY specify an octave, duration (with restrictions specified below), or accidental.
             </p>
             <p>
-                Two or more consecutive grace notes MUST be encoded as a <a href="#grace-note-groups">grace note
-                group</a>. The grace notes are written between <code>gg</code> and <code>r</code>, without an
+                Two or more consecutive grace notes MUST be encoded as a grace note
+                group. The grace notes are written between <code>gg</code> and <code>r</code>, without an
                 individual <code>g</code> marker. Each note in the group follows the grace note rules for note
                 names, octaves, durations, and accidentals.
             </p>
@@ -3107,7 +3107,7 @@
             <tr>
                 <td>Grace-note group delimiters</td>
                 <td><code>gg</code> <code>r</code></td>
-                <td><a href="#grace-note-groups">Grace note groups</a></td>
+                <td><a href="#grace-notes">Grace note groups</a></td>
                 <td>Mark the beginning and end of a grace-note group.</td>
             </tr>
             <tr>
