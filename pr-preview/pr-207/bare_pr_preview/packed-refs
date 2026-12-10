@@ -2,13 +2,13 @@
 f4f482f0002aee3a3e87479b59ff805354863b1d refs/heads/example-preview
 b5ee065a32866fcb17818233b81d5ab359b90b6a refs/heads/gh-pages
 ac89ba39103a4cf56a22d338d5c64c1aef0cfa92 refs/heads/jekyll-docs
-6ad689fb660356a51056a65da646c957e6093012 refs/heads/main
+873417d2df72380da1f3978378fb58560bcde976 refs/heads/main
 ca3a91c34f603e4cf06a58338ffa0dcb32c39bb3 refs/heads/parametrise-pr-values
 e972dee8e1c3375a434dbec0aba068f7c1825c3b refs/heads/test-pr-131
 f5db5c92badaca355476a4831dd122195ab29956 refs/tags/v0.0.0
 55df7d7c97c37ddfcad91d8da3700c1c80913ead refs/tags/v0.0.1
 30a02270046756a3e8bcad2923fddbfab73783be refs/tags/v0.0.2
-ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 refs/tags/v1
+873417d2df72380da1f3978378fb58560bcde976 refs/tags/v1
 fca13e940d9437bb975801f2c4005734ce2eefcb refs/tags/v1.0
 fca13e940d9437bb975801f2c4005734ce2eefcb refs/tags/v1.0.0
 98706dff8eaffcef39fbd5c5cadd2c6339bbd60b refs/tags/v1.1
@@ -42,6 +42,7 @@ df22037db54ab6ee34d3c1e2b8810ac040a530c6 refs/tags/v1.6.0
 8e38e8c287c670eb2f8e29ba9399a27fb59c0355 refs/tags/v1.7.1
 3e4ed158ecbf7f58513abc0dc15a4ad3b0e18ee5 refs/tags/v1.7.2
 c739ba41f5bf6b9574a46807e1dc74b109a1f1d0 refs/tags/v1.7.3
-ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 refs/tags/v1.8
+873417d2df72380da1f3978378fb58560bcde976 refs/tags/v1.8
 5fd5f8e2f88e735fc3d1151302b32242037e3962 refs/tags/v1.8.0
 ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 refs/tags/v1.8.1
+873417d2df72380da1f3978378fb58560bcde976 refs/tags/v1.8.2
