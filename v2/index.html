@@ -1157,9 +1157,10 @@
                     and continues until the duration pattern is ended.
                 </p>
                 <p>
-                    A duration pattern ends when a new duration value or duration pattern is supplied. Grace notes, and
-                    grace note groups, MUST NOT end a duration pattern or consume values from a duration pattern.
-                    Duration patterns MUST NOT be specified inside a grace note group.
+                    A duration pattern ends when a new duration value or duration pattern is specified. A
+                    <a href="#grace-notes">grace note</a> or <a href="#grace-notes">grace note group</a> does not end the
+                    active duration pattern or use any of its values, even when explicit durations are specified.
+                    A grace note group MUST NOT contain a duration pattern.
                 </p>
                 <p>
                     When applied to tuplets, duration patterns affect the written duration of the notes, and not
