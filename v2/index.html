@@ -884,7 +884,8 @@
             values do not need to be stated on every note. Where a duration or octave value is omitted, the most
             recently stated value of the same type is used. If no value of that type has been stated anywhere in the
             encoding, the default value for that type is used. See the sections on <a href="#durations">duration</a>
-            and <a href="#octaves">octave</a> for the default values.
+            and <a href="#octaves">octave</a> for the default values. <a href="#grace-notes">Grace notes</a> have
+            separate rules for implied durations.
         </p>
     </section>
     <section id="notes-and-rests">
@@ -1064,7 +1065,8 @@
             </figure>
             <p>
                 The duration value for a given note or rest MAY be omitted. If the duration is omitted, the last
-                specified duration is used for all following notes or rests.
+                specified duration is used for all following notes or rests, except as specified for
+                <a href="#grace-notes">grace notes</a>.
             </p>
             <p>
                 An <a>encoding</a> MAY omit all duration indications. If no duration is supplied on any note or rest,
@@ -1141,7 +1143,7 @@
                     </tbody>
                 </table>
             </aside>
-            <section>
+            <section id="duration-patterns">
                 <h5>Duration pattern</h5>
                 <p>
                     A duration pattern encodes a repeated sequence of duration values once, before
@@ -1155,7 +1157,9 @@
                     and continues until the duration pattern is ended.
                 </p>
                 <p>
-                    A duration pattern ends when a new duration value or duration pattern is supplied.
+                    A duration pattern ends when a new duration value or duration pattern is supplied. Grace notes, and
+                    grace note groups, MUST NOT end a duration pattern or consume values from a duration pattern.
+                    Duration patterns MUST NOT be specified inside a grace note group.
                 </p>
                 <p>
                     When applied to tuplets, duration patterns affect the written duration of the notes, and not
@@ -2116,55 +2120,44 @@
         <section id="grace-notes">
             <h4>Grace Notes</h4>
             <p>
-                Grace notes ornament a following non-grace note or chord. The character <code>g</code> introduces a
-                single grace note and MUST precede all of its other attributes. A single grace note MUST be followed
-                by a <a href="#note-names">note</a>.
+                Grace notes are written as small notes that ornament a following note or chord. A single grace
+                note is indicated with <code>g</code>. A <a href="#note-names">note name</a> is required. A
+                grace note MAY specify an octave, duration (with restrictions specified below), or accidental.
             </p>
             <p>
-                The optional character <code>s</code> immediately following <code>g</code> indicates a slashed stem.
+                Two or more consecutive grace notes MUST be encoded as a <a href="#grace-note-groups">grace note
+                group</a>. The grace notes are written between <code>gg</code> and <code>r</code>, without an
+                individual <code>g</code> marker. Each note in the group follows the grace note rules for note
+                names, octaves, durations, and accidentals.
             </p>
             <p>
-                Octave indications and <a href="#accidentals">accidentals</a> MAY be supplied for a grace note.
-                Grace note octaves follow the <a href="#implied-duration-octave">normal rules of implied octaves</a>.
-                A <a href="#durations">duration</a> MAY be supplied; otherwise, the grace note duration is
-                <code>8</code>. <a href="#expression-marks">Trills and fermatas</a> MUST NOT be applied to
-                grace notes.
+                A single grace note or grace note group MUST be followed immediately by the non-grace
+                <a href="#note-names">note</a> or <a href="#chords">chord</a> it ornaments, with no intervening
+                notation. A chord MAY be ornamented by grace notes. Chords MUST NOT be encoded as a grace
+                note or appear inside a grace note group.
             </p>
             <p>
-                Consecutive single grace notes MUST NOT occur. Use a grace note group for two or more consecutive
-                grace notes.
+                The character <code>s</code> indicates a slashed stem. The <code>s</code> MUST immediately
+                follow the <code>g</code> or <code>gg</code>. For a group, the slash applies to each unbeamed stem
+                and to each beam in the group.
             </p>
             <p>
-                Grace notes MUST NOT appear in Neume or Mensural Notation.
+                The usual rules for <a href="#implied-duration-octave">implied octaves</a> apply.
             </p>
-            <h5 id="grace-note-groups">Grace Note Groups</h5>
-            <p>
-                A grace note group begins with <code>gg</code> and ends with <code>r</code>. A group MUST contain at
-                least two notes. Grace note groups MUST be followed by a <a href="#note-names">note</a>.
-            </p>
-            <p>
-                The optional character <code>s</code> indicates slashed stems within the group, and MUST immediately
-                follow the <code>gg</code>.
-            </p>
-            <aside class="note">
-                <p>
-                    A slashed stem affects all notes within the group. If the group contains individual notes, then
-                    each note would have a slashed stem. If the group contains beamed notes, then a slashed beam
-                    would be used.
-                </p>
-            </aside>
-            <p>
-                Grace-note groups MAY include <a href="#beams">beams</a> and <a href="#tuplets">tuplets</a>.
+            <p>For durations, grace notes and members of a grace note group MUST use one of the duration values
+                <code>8</code>, <code>6</code>, <code>3</code>, <code>5</code>, or <code>7</code>. Augmentation dots
+                MAY be appended according to the usual duration rules. If no duration value is provided, a
+                duration value of <code>8</code> is implied for single notes or members of a group. Once a duration value
+                has been stated within the group, the usual rules for <a href="#implied-duration-octave">implied durations</a>
+                apply.
             </p>
             <p>
-                Trills and fermatas MUST NOT be applied to group members.
+                Grace notes MUST NOT inherit durations or <a href="#duration-patterns">duration patterns</a> from
+                outside the single note or group. They MUST NOT change the surrounding implied duration, consume
+                a value from an active duration pattern, or end that pattern.
             </p>
             <p>
-                Octave indications and accidentals MAY be used within a grace note group. Grace note octaves follow
-                the <a href="#implied-duration-octave">normal rules of implied octaves</a>. Duration values are local
-                to the group: they do not inherit duration values or duration patterns outside it. A group
-                member without an explicit duration uses the most recent duration in that group, or <code>8</code> if
-                none has been supplied.
+                Grace notes and grace note groups MUST NOT appear in Neume or Mensural notation.
             </p>
             <aside class="example" title="Encoding Grace Notes">
                 <table class="simple" style="width: 100%">
@@ -2209,11 +2202,11 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "q''DCrD",
+                                    "data": "gg''DCrD",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>q''DCrD</code>
+                            <code>gg''DCrD</code>
                         </td>
                         <td class="notation-result"></td>
                         <td>Two-note grace group ornamenting <code>D</code></td>
@@ -2223,11 +2216,11 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "qs{''DC}r''D",
+                                    "data": "ggs{''DC}r''D",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>qs{''DC}r''D</code>
+                            <code>ggs{''DC}r''D</code>
                         </td>
                         <td class="notation-result"></td>
                         <td>Slashed beamed grace-note group</td>
@@ -2237,11 +2230,11 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "q({6''C'BA})r''8C",
+                                    "data": "gg({6''C'BA})r''8C",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>q({6''C'BA})r''8C</code>
+                            <code>gg({6''C'BA})r''8C</code>
                         </td>
                         <td class="notation-result"></td>
                         <td>Grace-note group containing a tuplet</td>
