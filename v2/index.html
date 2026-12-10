@@ -2149,16 +2149,16 @@
                previously stated octave.
             </p>
             <p>
-                For durations, grace notes and members of a grace note group MUST use one of the duration values
-                <code>8</code>, <code>6</code>, <code>3</code>, <code>5</code>, or <code>7</code>. Augmentation dots
-                MAY be appended according to the usual duration rules. If no duration value is provided, a
-                duration value of <code>8</code> is implied for single notes or members of a group. Once a duration value
-                has been stated within the group, the usual rules for <a href="#implied-duration-octave">implied durations</a>
-                apply within that group.
+                A grace note or grace note group does not inherit the surrounding implied duration. A grace note
+                MUST use one of the duration values <code>8</code>, <code>6</code>, <code>3</code>, <code>5</code>,
+                or <code>7</code>. Augmentation dots MAY be appended according to the usual duration rules. A grace note
+                with no explicit duration has an implied duration of <code>8</code>. Once a duration is stated
+                within a group, the usual rules for <a href="#implied-duration-octave">implied durations</a> apply
+                within that group.
             </p>
             <p>
-                Grace notes MUST NOT inherit durations or <a href="#duration-patterns">duration patterns</a> from
-                outside the single note or group. They MUST NOT change the surrounding implied duration, consume
+                Grace notes do not inherit durations or <a href="#duration-patterns">duration patterns</a> from
+                outside the single note or group. They do not change the surrounding implied duration, use
                 a value from an active duration pattern, or end that pattern.
             </p>
             <p>
