@@ -2957,6 +2957,10 @@
             resolved from the context at the start of the repeat group for each repetition, not from the end of
             the previous repetition.
         </p>
+        <p>
+            Consult the <a href="#expanding-shortcuts">Expanding shortcuts</a> section below for how shortcuts
+            are realized.
+        </p>
         <section id="repeat-group">
             <h4>Repeat group</h4>
             <p>
@@ -2978,6 +2982,12 @@
                 A repeat group MAY itself be repeated with a <a href="#measure-repeat">measure repeat</a>.
                 In an encoding that does not use bar-lines (e.g., mensural or neume notation), the group ends at
                 the first character other than <code>f</code> after the repeat markers.
+            </p>
+            <p>
+                The opening <code>!</code> of a repeat group ends any active duration pattern specified outside
+                the group. A duration pattern MAY be specified inside the group. Each repetition restates any
+                duration pattern specified within the repeat group. If a duration pattern is still active at the end
+                of the final repetition, it continues after the group from its next value.
             </p>
             <aside class="example" title="Encoding Repeated Figures">
                 <table class="simple" style="width: 100%">
@@ -3018,6 +3028,42 @@
                         </td>
                         <td class="notation-result"></td>
                         <td>Repeat the figure, then repeat the entire measure twice.</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "4.86CDE!4CDE!f",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>4.86CDE!4CDE!f</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            The opening <code>!</code> ends the pattern <code>4.86</code>. The <code>4</code>
+                            inside the group sets the duration of <code>CDE</code> in both the original figure and
+                            its repetition: <code>4.C 8D 6E 4C 4D 4E 4C 4D 4E</code>.
+                        </td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "!486CD!fE",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>!486CD!fE</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>
+                            The repetition restates <code>486</code>. The repeated <code>C</code> and <code>D</code>
+                            use <code>4</code> and <code>8</code>, leaving <code>6</code> for the following
+                            <code>E</code>: <code>4C 8D 4C 8D 6E</code>.
+                        </td>
                     </tr>
                     <tr class="notation-example">
                         <td class="notation-code">
@@ -3097,6 +3143,134 @@
                     </tr>
                     </tbody>
                 </table>
+            </aside>
+        </section>
+        <section>
+            <h5 id="expanding-shortcuts">Expanding shortcuts</h5>
+            <p>
+                A shortcut repeats a source figure. Each copy preserves the source figure’s resolved octaves,
+                durations, and <a>sounding pitches</a>. The following algorithm defines how a shortcut expands
+                into a sequence of musical events.
+            </p>
+            <ol>
+                <li>
+                    <strong>Identify the source figure.</strong> For a <a href="#repeat-group">repeat group</a>,
+                    the source is the notation between the two <code>!</code> characters. For a
+                    <a href="#measure-repeat">measure repeat</a>, the source is the musical content of the preceding
+                    complete measure, excluding its bar lines. If that measure contains a shortcut or is itself a
+                    measure repeat, use its expanded content.
+                </li>
+                <li>
+                    <strong>Resolve octaves and durations.</strong> Process the source figure in order, starting
+                    with the context in effect at the beginning of the source figure. Apply the rules for
+                    <a href="#implied-duration-octave">implied octaves and durations</a>, including any active
+                    <a href="#duration-patterns">duration pattern</a> and the separate duration rules for
+                    <a href="#grace-notes">grace notes</a>. For a <a href="#repeat-group">repeat group</a>,
+                    the opening <code>!</code> ends any active duration pattern specified outside the group.
+                    Resolve only the values that apply to the notation type.
+                </li>
+                <li>
+                    <strong>Resolve accidentals.</strong> Using the resolved octaves, determine each note’s sounding
+                    pitch according to the <a href="#accidentals">accidental rules</a> for the notation type. Use the
+                    key signature and accidental context at the source location, accounting for accidentals
+                    encountered within the figure. Distinguish an explicitly written accidental from an alteration
+                    implied by the context.
+                </li>
+                <li>
+                    <strong>Copy the resolved figure.</strong> For a repeat group, emit the resolved source figure
+                    once, then emit one copy for each <code>f</code>. For a measure repeat, emit one copy in place
+                    of <code>i</code>, leaving the surrounding bar lines in place.
+                </li>
+                <li>
+                    <strong>Carry the context forward.</strong> Each repetition of a repeat group restates the
+                    duration patterns specified within the group. If a pattern remains active after the final
+                    repetition, it continues from its next value. If a duration pattern is active at a measure
+                    repeat, advance it by the number of values the copied material would use under the usual
+                    duration-pattern rules, without changing the copied durations. After either shortcut, the
+                    implied octave and duration in effect at the end of the final copy apply to the notation that
+                    follows. Apply the usual accidental rules at measure boundaries.
+                </li>
+            </ol>
+            <aside class="example" title="Expanding a repeat group with an implied duration">
+                <p>
+                    Consider <code>'4xF!F''8F!fF</code> in a single measure with no key signature.
+                </p>
+                <p>
+                    Spaces in intermediate results separate notes for readability.
+                </p>
+                <table class="simple">
+                    <thead>
+                        <tr>
+                            <th scope="col">Step</th>
+                            <th scope="col">Explanation</th>
+                            <th scope="col">Result after this step</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1. Identify the source figure</th>
+                            <td>
+                                The source figure is <code>F''8F</code>. The initial <code>'4xF</code> is outside
+                                the group and is not copied.
+                            </td>
+                            <td><code>F ''8F</code> is the source figure.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2. Resolve octaves and durations</th>
+                            <td>
+                                The first <code>F</code> inherits octave <code>'</code> and duration <code>4</code>
+                                from the note before the group. The second <code>F</code> explicitly sets octave
+                                <code>''</code> and duration <code>8</code>.
+                            </td>
+                            <td><code>'4F ''8F</code> Accidentals are not yet resolved.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3. Resolve accidentals</th>
+                            <td>
+                                The initial sharp still applies to F4, but not to F5 since it's in a different octave.
+                                The resolved figure is a quarter-note F♯4 followed by an eighth-note F♮5.
+                            </td>
+                            <td><code>'4xF ''8nF</code> Both accidentals resolved.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">4. Copy the resolved figure</th>
+                            <td>
+                                The single <code>f</code> adds one copy of the quarter-note F♯4 and eighth-note F♮5.
+                                The first note of the copy is still in octave <code>'</code>, even though the source
+                                figure ended in octave <code>''</code>.
+                            </td>
+                            <td>
+                                The resolved figure and its copy are <code>'4xF ''8nF '4xF ''8nF</code>.
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">5. Insert expansion and identify resulting context</th>
+                            <td>
+                                The expanded repeat is added into the outer sequence. The final <code>F</code>
+                                inherits octave <code>''</code> and duration <code>8</code>from the end of the copy.
+                            </td>
+                            <td>The final notation with the repeat group expansion is
+                                <code>'4xF '4xF ''8nF '4xF ''8nF ''8nF</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </aside>
+            <aside class="example" title="Octave and duration carryover">
+                <p>
+                    In <code>'4xF!F''8xF!f/i/i/F</code>, assuming no key signature, the final <code>F</code> is
+                    expanded to <code>''8nF</code>. It inherits octave <code>''</code> and duration <code>8</code>
+                    from the end of the last copied measure, but the accidental is reset at the bar line. The repeat
+                    group expands to <code>'4xF ''8xF '4xF ''8xF</code>, which is then repeated for two measures
+                    before adding the final <code>''8nF</code>.
+                </p>
+            </aside>
+            <aside class="example" title="Continuing a duration pattern after a repeat group">
+                <p>
+                    When <code>!486CD!fE</code> is expanded, the restated pattern gives the same result as
+                    <code>486CD 486CD E</code>. The <code>C</code> and <code>D</code> in the first copy uses the first
+                    two values of the pattern <code>486</code> before being interrupted with a new duration pattern.
+                    The pattern from the final copy continues after the group, giving <code>4C 8D 4C 8D 6E</code>.
+                </p>
             </aside>
         </section>
     </section>
