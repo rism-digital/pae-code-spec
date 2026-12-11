@@ -2449,9 +2449,9 @@
         <section id="grace-notes">
             <h4>Grace Notes</h4>
             <p>
-                Grace notes are written as small notes that ornament a following note or chord. A single grace
-                note is indicated with <code>g</code>. A <a href="#note-names">note name</a> is required. A
-                grace note MAY specify an octave, duration (with restrictions specified below), or accidental.
+                Grace notes are written as small notes that ornament a following note or chord (the "principal"). A
+                single grace note is indicated with <code>g</code>. A <a href="#note-names">note name</a> is required.
+                A grace note MAY specify an octave, duration (with restrictions specified below), or accidental.
             </p>
             <p>
                 Two or more consecutive grace notes MUST be encoded as a grace note
@@ -2460,8 +2460,8 @@
                 names, octaves, durations, and accidentals.
             </p>
             <p>
-                A single grace note or grace note group MUST ornament a non-grace <a href="#note-names">note</a>
-                or <a href="#chords">chord</a>. The non-grace note or chord MUST be the next note or chord
+                A single grace note or grace note group MUST ornament a principal <a href="#note-names">note</a>
+                or <a href="#chords">chord</a>. The principal note or chord MUST be the next note or chord
                 in the encoded sequence. It MAY be part of a beam or tuplet group, and it MAY appear as the first
                 note or chord in a new measure. Chords MUST NOT be encoded as a grace note or appear inside a
                 grace note group.
@@ -2472,9 +2472,9 @@
                 and to each beam in the group.
             </p>
             <p>
-               The <a href="#implied-duration-octave">implied octave</a> in the encoding apply to a grace note or notes within
-               a grace note group; that is, a grace note or grace note group inherits the implied octave from the
-               previously stated octave.
+               The <a href="#implied-duration-octave">implied octave</a> in the encoding apply to a grace note or
+               notes within a grace note group; that is, a grace note or grace note group inherits the implied octave
+               from the previously stated octave.
             </p>
             <p>
                 A grace note or grace note group does not inherit the surrounding implied duration. A grace note
