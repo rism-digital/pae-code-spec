@@ -941,10 +941,11 @@
             a <a>staff</a> of musical notation. <a href="#notes-and-rests">Notes and rests</a>, and chords,
             are the most basic <a>logical units</a> of notation representation, composed of one or more
             characters that specify different attributes of a note or rest. Complex notational figures,
-            such as <a href="#beams">beams</a>, or <a href="#tuplets">tuplets</a>, serve to group these logical units. <a href="#expression-marks">Expression marks</a>
-            alter the performance of a note, a rest, or groups thereof. Other <a href="#measure-and-staff-symbols">staff and measure</a> symbols
-            can control the definition of the staff itself: bar lines, multi-measure rests, or a change of clef,
-            key signature, or time signature.
+            such as <a href="#beams">beams</a>, or <a href="#tuplets">tuplets</a>, serve to group these logical units.
+            <a href="#expression-marks">Expression marks</a> alter the performance of a note, a rest, or groups
+            thereof. Other <a href="#measure-and-staff-symbols">staff and measure</a> symbols can control the
+            definition of the staff itself: bar lines, multi-measure rests, or a change of clef, key signature, or
+            time signature.
         </p>
         <p>
             Many characters representing properties of a musical note are optional&mdash;the only required
@@ -964,8 +965,8 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>Grace / Appoggiatura</td>
-                    <td><code>[g|q]</code></td>
+                    <td>Grace Notes</td>
+                    <td><code>g[s]? | gg[s]? ... r</code></td>
                     <td>Optional</td>
                     <td>When specified, MUST precede all other characters.</td>
                 </tr>
@@ -1010,7 +1011,7 @@
             An implied duration or octave is the value used when that property is omitted. Unless a more specific
             value applies, use the most recently stated value of the same type. If none has been stated yet, use the
             initial default. See <a href="#durations">Durations</a> and <a href="#octaves">Octaves</a> for the
-            initial defaults.
+            initial defaults. <a href="#grace-notes">Grace notes</a> have separate rules for implied durations.
         </p>
     </section>
     <section id="notes-and-rests">
@@ -1190,7 +1191,8 @@
             </figure>
             <p>
                 The duration value for a given note or rest MAY be omitted. If the duration is omitted, the last
-                specified duration is used for all following notes or rests.
+                specified duration is used for all following notes or rests, except as specified for
+                <a href="#grace-notes">grace notes</a>.
             </p>
             <p>
                 An <a>encoding</a> MAY omit all duration indications. In CWMN and mensural notation, the initial
@@ -1309,7 +1311,10 @@
                     and continues until the duration pattern is ended.
                 </p>
                 <p>
-                    A duration pattern ends when a new duration value or duration pattern is supplied.
+                    A duration pattern ends when a new duration value or duration pattern is specified. A
+                    <a href="#grace-notes">grace note</a> or <a href="#grace-notes">grace note group</a> does not end the
+                    active duration pattern or use any of its values, even when explicit durations are specified.
+                    A grace note group MUST NOT contain a duration pattern.
                 </p>
                 <p>
                     When applied to tuplets, duration patterns affect the written duration of the notes, and not
@@ -1861,8 +1866,8 @@
         <aside class="note">
             <p>
                 There is one exception to this nested groups requirement: A beamed group of notes marked as
-                an <a href="#appoggiatura-groups">appoggiatura group</a> can occur within an outer beam group. This is
-                explained further in the <a href="#appoggiatura-groups">appoggiatura group</a> and <a href="#beams">
+                a <a href="#grace-notes">grace note group</a> can occur within an outer beam group. This is
+                explained further in the <a href="#grace-notes">grace note group</a> and <a href="#beams">
                 beams</a> sections.
             </p>
         </aside>
@@ -2057,8 +2062,8 @@
             </p>
             <p>
                 Beam groups start with an opening brace <code>{</code>, and end with a closing brace, <code>}</code>.
-                Nested beam groups MUST NOT occur, except as part of an
-                <a href="#appoggiatura-groups">appoggiatura group</a>.
+                Nested beam groups MUST NOT occur, except as part of a <a href="#grace-notes">grace note
+                group</a>.
             </p>
             <p>
                 A beam group MAY be immediately preceded by an octave indication, a duration value,
@@ -2105,14 +2110,14 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "8{ABy{''CD}r'AB}",
+                                    "data": "8{ABgg{''CD}r'AB}",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>8{ABy{''CD}r'AB}</code>
+                            <code>8{ABgg{''CD}r'AB}</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Beaming with a Grace Note Group</td>
+                        <td>Beaming with a grace-note group</td>
                     </tr>
                     </tbody>
                 </table>
@@ -2444,36 +2449,48 @@
         <section id="grace-notes">
             <h4>Grace Notes</h4>
             <p>
-                There are two types of grace note: Acciaccatura and appoggiatura.
+                Grace notes are written as small notes that ornament a following note or chord. A single grace
+                note is indicated with <code>g</code>. A <a href="#note-names">note name</a> is required. A
+                grace note MAY specify an octave, duration (with restrictions specified below), or accidental.
             </p>
             <p>
-                The character <code>g</code> is used for a single acciaccatura. This character MUST precede
-                any <a href="#octaves">octave</a> or <a href="#accidentals">accidental</a> indications, and
-                the <a href="#note-names">note name</a>. Acciaccaturas MUST NOT specify a
-                <a href="#durations">duration</a> or any <a href="#expression-marks">expression marks</a>.
+                Two or more consecutive grace notes MUST be encoded as a grace note
+                group. The grace notes are written between <code>gg</code> and <code>r</code>, without an
+                individual <code>g</code> marker. Each note in the group follows the grace note rules for note
+                names, octaves, durations, and accidentals.
             </p>
             <p>
-                The <a href="#implied-duration-octave">implied duration</a> MUST NOT apply to acciaccaturas, but the
-                <a href="#implied-duration-octave">implied octave</a> MUST apply. Acciaccaturas
-                are not considered to be part of a <a href="#duration-patterns">duration pattern</a>.
+                A single grace note or grace note group MUST ornament a non-grace <a href="#note-names">note</a>
+                or <a href="#chords">chord</a>. The non-grace note or chord MUST be the next note or chord
+                in the encoded sequence. It MAY be part of a beam or tuplet group, and it MAY appear as the first
+                note or chord in a new measure. Chords MUST NOT be encoded as a grace note or appear inside a
+                grace note group.
             </p>
             <p>
-                Consecutive single acciaccaturas MUST NOT occur.
+                The character <code>s</code> indicates a slashed stem. The <code>s</code> MUST immediately
+                follow the <code>g</code> or <code>gg</code>. For a group, the slash applies to each unbeamed stem
+                and to each beam in the group.
             </p>
             <p>
-                The character <code>q</code> is used for a single appoggiatura. This character
-                MUST precede all other attributes of the note and the note name. Appoggiaturas
-                MAY specify a <a href="#durations">duration</a>, <a href="#octaves">octave</a> or
-                <a href="#accidentals">accidental</a>. <a href="#expression-marks">Expression marks</a> MAY be
-                applied to appoggiaturas.
+               The <a href="#implied-duration-octave">implied octave</a> in the encoding apply to a grace note or notes within
+               a grace note group; that is, a grace note or grace note group inherits the implied octave from the
+               previously stated octave.
             </p>
             <p>
-                Implied octave, implied duration, and duration patterns MUST apply to appoggiaturas.
+                A grace note or grace note group does not inherit the surrounding implied duration. A grace note
+                MUST use one of the duration values <code>8</code>, <code>6</code>, <code>3</code>, <code>5</code>,
+                or <code>7</code>. Augmentation dots MAY be appended according to the usual duration rules. A grace note
+                with no explicit duration has an implied duration of <code>8</code>. Once a duration is stated
+                within a group, the usual rules for <a href="#implied-duration-octave">implied durations</a> apply
+                within that group.
             </p>
             <p>
-                Consecutive appoggiatura notes MUST be encoded using an
-                <a href="#appoggiatura-groups">appoggiatura group</a>. Consecutive single appoggiaturas MUST NOT
-                occur.
+                Grace notes do not inherit durations or <a href="#duration-patterns">duration patterns</a> from
+                outside the single note or group. They do not change the surrounding implied duration, use
+                a value from an active duration pattern, or end that pattern.
+            </p>
+            <p>
+                Grace notes and grace note groups MUST NOT appear in Neume or Mensural notation.
             </p>
             <aside class="example" title="Encoding Grace Notes">
                 <table class="simple" style="width: 100%">
@@ -2490,98 +2507,114 @@
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "'4Ag''C{''8D'8B}",
+                                    "data": "gB''C",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>'4Ag''C{''8D'8B}</code>
+                            <code>gBC</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Acciaccatura</td>
+                        <td>Single grace note <code>B</code> ornamenting <code>C</code></td>
                     </tr>
                     <tr class="notation-example">
                         <td class="notation-code">
                             <script type="application/json">
                                 {
                                     "clef": "G-2",
-                                    "data": "'4Aq8'B{'8A'8G}",
+                                    "data": "gs'BA",
                                     "version": "pe2"
                                 }
                             </script>
-                            <code>'4Aq8'B{'8A'8G}</code>
+                            <code>gs'BA</code>
                         </td>
                         <td class="notation-result"></td>
-                        <td>Appoggiatura</td>
+                        <td>Single grace note with a slashed stem</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "gA{8BC}",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>gA{8BC}</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>A grace note that ornaments the first note of the beam group</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "gg''DCrD",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>gg''DCrD</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Two-note grace group ornamenting <code>D</code></td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "ggABr/C",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>ggABr/C</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>A grace note group that ornaments the first note of the next measure</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "ggs{''DC}r''D",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>ggs{''DC}r''D</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Slashed beamed grace-note group</td>
+                    </tr>
+                    <tr class="notation-example">
+                        <td class="notation-code">
+                            <script type="application/json">
+                                {
+                                    "clef": "G-2",
+                                    "data": "gg({6''C'BA})r''8C",
+                                    "version": "pe2"
+                                }
+                            </script>
+                            <code>gg({6''C'BA})r''8C</code>
+                        </td>
+                        <td class="notation-result"></td>
+                        <td>Grace-note group containing a tuplet</td>
                     </tr>
                     </tbody>
                 </table>
             </aside>
-            <section id="appoggiatura-groups">
-                <h5>Appoggiatura Groups</h5>
+            <aside class="note">
                 <p>
-                    Appoggiatura groups MUST be used for multiple consecutive appoggiatura notes. The lower-case
-                    character <code>y</code> indicates the start of an appoggiatura group, and the lower-case
-                    character <code>r</code> indicates the end of the group. There MUST be more than one note in an
-                    appoggiatura group.
+                    Grace notes indicate one or more ornament notes and are written using smaller note forms.
+                    They are typically divided into two primary types: Acciaccatura, and appoggiatura.
+                    Their visual appearance, and their exact duration interpretation, is subject to debates around
+                    performer practice, historical precedent, and scribal customs, among other things.
+                    This makes it difficult to always unambiguously capture which type of ornament is meant,
+                    particularly for encoders who may not be familiar with the different interpretations. For this
+                    reason the visual appearance of an ornamental grace note is captured, leaving the determination
+                    of whether a note is an acciaccatura or appoggiatura for later study.
                 </p>
-                <p>
-                    Beams MAY occur within an appoggiatura group. For beamed appoggiatura groups, the <code>y</code>
-                    character MUST precede the opening beam <code>{</code> character; however, duration and octave
-                    values for the beam group MAY be provided between the appoggiatura start character <code>y</code>
-                    and the opening beam character <code>{</code>. The <code>r</code> character MUST immediately
-                    follow the closing beam <code>}</code> character.
-                </p>
-                <p>
-                    An appoggiatura group with beams MAY occur within an outer beam group.
-                </p>
-                <aside>
-                    <p>
-                        Consult the <a href="#beams">beams</a> section for additional details on beaming and nested
-                        appoggiatura groups.
-                    </p>
-                </aside>
-                <aside class="example" title="Encoding appoggiatura Groups">
-                    <table class="simple" style="width: 100%">
-                        <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Notation</th>
-                            <th>Remarks</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr class="notation-example">
-                            <td class="notation-code">
-                                <script type="application/json">
-                                    {
-                                        "clef": "G-2",
-                                        "data": "'4Ay''{'8B''8C}r{''8D'8B}",
-                                        "version": "pe2"
-                                    }
-                                </script>
-                                <code>'4Ay''{'8B''8C}r{''8D'8B}</code>
-                            </td>
-                            <td class="notation-result"></td>
-                            <td>Appoggiatura group</td>
-                        </tr>
-                        <tr class="notation-example">
-                            <td class="notation-code">
-                                <script type="application/json">
-                                    {
-                                        "clef": "G-2",
-                                        "data": "{'8Ay''{'8B''8C}r''8D}",
-                                        "version": "pe2"
-                                    }
-                                </script>
-                                <code>{'8Ay''{'8B''8C}r''8D}</code>
-                            </td>
-                            <td class="notation-result"></td>
-                            <td>Beamed appoggiatura group within an outer beam</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </aside>
-            </section>
+            </aside>
         </section>
     </section>
     <section id="measure-and-staff-symbols">
@@ -3499,16 +3532,22 @@
                 <td>When both are present, <code>t</code> precedes <code>p</code>.</td>
             </tr>
             <tr>
-                <td>Acciaccatura and single appoggiatura markers</td>
-                <td><code>g</code> <code>q</code></td>
+                <td>Single grace-note marker</td>
+                <td><code>g</code></td>
                 <td><a href="#grace-notes">Grace notes</a></td>
-                <td>These markers precede the note they modify.</td>
+                <td>Introduces a single grace note and precedes all of its attributes.</td>
             </tr>
             <tr>
-                <td>Appoggiatura group delimiters</td>
-                <td><code>y</code> <code>r</code></td>
-                <td><a href="#appoggiatura-groups">Appoggiatura groups</a></td>
-                <td>Mark the beginning and end of an appoggiatura group.</td>
+                <td>Grace-note group delimiters</td>
+                <td><code>gg</code> <code>r</code></td>
+                <td><a href="#grace-notes">Grace note groups</a></td>
+                <td>Mark the beginning and end of a grace-note group.</td>
+            </tr>
+            <tr>
+                <td>Slashed grace-note modifier</td>
+                <td><code>s</code></td>
+                <td><a href="#grace-notes">Grace notes</a></td>
+                <td>Immediately follows <code>g</code> or <code>gg</code> and indicates slashed stems; beamed group members use a slashed beam.</td>
             </tr>
             <tr>
                 <td>Bar lines</td>
@@ -3690,28 +3729,22 @@
                 <td>x</td>
             </tr>
             <tr>
-                <td>Acciaccaturas</td>
+                <td>Single grace notes</td>
                 <td>x</td>
-                <td>x</td>
-                <td>x</td>
+                <td></td>
+                <td></td>
             </tr>
             <tr>
-                <td>Appoggiaturas</td>
+                <td>Grace-note groups</td>
                 <td>x</td>
-                <td>x</td>
-                <td>x</td>
-            </tr>
-            <tr>
-                <td>Appoggiatura groups</td>
-                <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">5</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-beams-in-grace-groups">5</a></sup></td>
+                <td></td>
+                <td></td>
             </tr>
             <tr>
                 <td>Bar lines</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">6</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">6</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">5</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-barlines-discouraged">5</a></sup></td>
             </tr>
             <tr>
                 <td>Measure rests</td>
@@ -3721,15 +3754,15 @@
             </tr>
             <tr>
                 <td>Repeat groups</td>
-                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
-                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
-                <td>x<sup><a href="#feature-repeat-groups">7</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">6</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">6</a></sup></td>
+                <td>x<sup><a href="#feature-repeat-groups">6</a></sup></td>
             </tr>
             <tr>
                 <td>Measure repeats</td>
                 <td>x</td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">8</a></sup></td>
-                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">8</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">7</a></sup></td>
+                <td class="feature-conditional">[x]<sup><a href="#feature-measure-repeats-discouraged">7</a></sup></td>
             </tr>
             <tr>
                 <td>Duration patterns</td>
@@ -3757,10 +3790,6 @@
         <li id="feature-beams-discouraged">
             Beam groups are syntactically available, but the specification discourages their use in Mensural or
             Neume encodings.
-        </li>
-        <li id="feature-beams-in-grace-groups">
-            Appoggiatura groups are available, but beamed appoggiatura groups inherit the Mensural and Neume
-            beam discouragement.
         </li>
         <li id="feature-barlines-discouraged">
             Bar lines are syntactically available, but the specification discourages their use in Neume and

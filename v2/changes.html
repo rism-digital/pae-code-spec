@@ -139,16 +139,25 @@
                 </p>
             </section>
             <section>
-                <h3>Grace Notes</h3>
+                <h3>Grace Notes (Appoggiaturas and Acciaccaturas)</h3>
                 <p>
-                    Version 1 uses <code>g</code> for an acciaccatura, <code>q</code> for an appoggiatura,
-                    and <code>qq</code> and <code>r</code> to delimit an appoggiatura group. Version 2
-                    encodes the written form of grace notes without distinguishing those ornament types.
+                    Version 1 used different codes for acciaccaturas (<code>g</code>) and appoggiaturas
+                    (<code>q</code> for a single note, <code>qq ... r</code> for a group). This required encoders
+                    to first identify the function of the ornament before encoding it. However, the distinction is not
+                    always clear from the notation, since conventions varied across periods, composers, and scribes.
+                    Acciaccaturas could be written with or without a slashed stem, and we identified several cases
+                    of multi-note acciaccaturas.
                 </p>
                 <p>
-                    The character <code>g</code> introduces a single grace note, and <code>q</code> and
-                    <code>r</code> delimit a group. An <code>s</code> immediately after <code>g</code> or
-                    <code>q</code> indicates a slashed stem, slashed stems in an unbeamed group, or a slashed beam.
+                    Version 2 makes no distinction between these two functions, preferring the generic term "grace notes".
+                    Encoders can now record what appears in the source without making assumptions about how the ornament
+                    is meant to be performed. The new encoding method is designed to accommodate both slashed and unslashed
+                    single and multi-note ornaments, which brings more flexibility while also making it easier to encode.
+                </p>
+                <p>
+                    A single grace note is now marked with <code>g</code> and a group with <code>gg ... r</code>.
+                    An optional <code>s</code> immediately after <code>g</code> or <code>gg</code> marks a slash
+                    through the stem of a single note, the stems of an unbeamed group, or the beam of a group.
                     The default written duration is <code>8</code>, and duration indications within a
                     grace-note group are local to that group. Grace notes are permitted only in CWMN.
                 </p>
