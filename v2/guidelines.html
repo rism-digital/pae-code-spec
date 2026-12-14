@@ -56,13 +56,31 @@
         <script
             type="application/javascript"
             src="../static/js/verovio-rendering.js"
+            defer
         ></script>
         <style>
             /* custom styles for inline code to make it stand out */
-            p code {
+            p code,
+            li code,
+            td > code {
                 color: #c63501 !important;
                 background: ghostwhite;
                 padding: 2px 4px;
+            }
+
+            #quick-reference table {
+                width: 100%;
+            }
+
+            #quick-reference th[scope="col"]:nth-child(2) {
+                width: 28%;
+            }
+
+            #abstract {
+                display: none;
+            }
+            #toc li:has(> a[href="#abstract"]) {
+                display: none;
             }
 
             svg .issue,
@@ -81,104 +99,281 @@
             CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
         </p>
         <section id="abstract">
+        </section>
+        <section id="introduction">
+            <h2>What Makes a Useful Incipit?</h2>
             <p>
-                A practical guide to choosing, encoding, and checking musical incipits with
-                Plaine &amp; Easie Code (PAEC) Version 2.
+                An incipit is a short musical excerpt, usually from the opening of a work or movement.
+                <strong>Its main purpose is to record the melody so the music can be found and compared
+                across sources independently of other catalog information.</strong> For example, the melody
+                can help link a piece listed as anonymous under one title in one source to the
+                same piece attributed to a composer under a different title in another.
+            </p>
+            <p>
+                Focus on the melody and rhythm that make the passage recognizable. The Plaine and
+                Easie Code is designed to record those features quickly. It leaves out visual
+                details such as the layout of the page and the exact shapes of notation signs.
+            </p>
+            <p>
+                Start with <a href="#encode-the-incipit">the worked example</a> if you are new to the
+                Code. If you need to quickly look up how to encode a specific notation feature, use the
+                <a href="#quick-reference">quick reference</a> to look up a sign.
+                If you are already familiar with the Plaine and Easie Code, consult the
+                <a href="changes.html">Version 2 change log</a> to be aware of changes with the new version.
+                The <a href="index.html">Version 2 specification</a> is the normative reference for the Plaine and
+                Easie Code, and gives the exact syntax and rules of interpretation.
             </p>
         </section>
-        <section id="introduction" class="informative">
-            <h2>What makes a useful incipit?</h2>
-            <p>
-                A musical incipit is a short excerpt, usually from the opening of a work or movement.
-                It helps people recognize the music, search for it, and compare sources. This is
-                especially useful when a source is anonymous or when the same music appears under
-                different titles or at different pitches.
-            </p>
-            <p>
-                Aim to capture the melody and rhythm that make the passage distinctive, recognizable,
-                and comparable across sources. Do not attempt to merely represent the visual aspects
-                of the notation -- the Plaine and Easie Code is not expressive enough to accurately
-                capture these details. Instead, focus primarily on the distinctive musical content of
-                the piece. Doing so makes comparison and identification across sources easier and
-                more consistent.
-            </p>
-            <p>
-                These guidelines help you decide what to include and how to handle common transcription
-                choices. Consult the <a href="index.html">Version 2 specification</a> for the syntax of
-                the Plaine and Easie Code. For RISM, specifically, consult the
-                <a href="https://guidelines.rism.info/masks.html#incipit">RISM Cataloging Guidelines</a>
-                which explain the fields to use when contributing to RISM.
-            </p>
-        </section>
-        <section id="general-guidelines-for-incipit-capture" class="informative">
-            <h2>Choose the music to encode</h2>
+        <section id="general-guidelines-for-incipit-capture">
+            <h2>Choose the Music to Encode</h2>
             <section id="choose-a-part">
-                <h3>Choose a part</h3>
+                <h3>Choose a Part</h3>
                 <p>
-                    For an instrumental work, the first violin or highest part is often a good
-                    starting point. The RISM Cataloging Guidelines recommend recording a high part
-                    and a low part, such as first violin and bass, as separate incipits. For vocal
-                    music, record the highest voice and, if there is an accompaniment, the first
-                    violin or highest instrumental part. Identify each voice or instrument in the
-                    catalog record.
+                    Choose the part that makes it easiest to identify the melody with confidence
+                    across sources. For an instrumental work, the first violin or highest part
+                    is often a good starting point. Record which voice or instrument you transcribed.
+                </p>
+                <p>
+                    When cataloging for RISM, follow the
+                    <a href="https://guidelines.rism.info/masks.html#incipit">RISM Cataloging Guidelines</a>.
+                    For instrumental works, they recommend recording a high part and a low part,
+                    such as first violin and bass, as separate incipits. For vocal music, record
+                    the highest voice and, if accompanied, the first violin or highest instrumental part.
                 </p>
             </section>
             <section id="choose-a-passage">
-                <h3>Decide where to start and stop</h3>
+                <h3>Decide Where to Start and Stop</h3>
                 <p>
                     Start at the opening of the work or movement if possible, including any pickup.
                     Similar sources are easier to compare when their incipits begin at the same place.
                     If the opening gives little to identify, such as a repeated accompaniment figure,
-                    consider the entrance of a distinctive melody. If you start later, say where
-                    the excerpt begins in an incipit note.
+                    consider the entrance of a distinctive melody.
                 </p>
                 <p>
-                    Aim for at least two measures or six non-repeated notes. Choose a stopping
-                    point that makes musical sense, such as the end of a short phrase. If the
-                    opening repeats the same pitch or figure, continue far enough to capture
-                    something distinctive.
+                    In modern staff notation, you can put a
+                    <a href="index.html#measure-rests">measure rest</a> at the start of the incipit
+                    to count the complete measures you skipped. If the melody begins in measure 4,
+                    for example, the music field could read <code>=3/'4GAB/''C'BG/</code> in 3/4 time.
+                    The <code>=3/</code> accounts for the first three measures, and the first G is
+                    the start of measure 4. The code uses the same sign for written rests and
+                    skipped measures, so explain the choice in an incipit note: “Incipit begins
+                    at measure 4; the first three measures of accompaniment are omitted.”
+                </p>
+                <p>
+                    Aim for at least two, but ideally between four and six measures or six non-repeated notes.
+                    Choose a stopping point that makes musical sense, such as the end of a short phrase. If the
+                    opening repeats the same pitch or figure, continue far enough to capture something distinctive.
                 </p>
             </section>
         </section>
-        <section id="encode-the-incipit" class="informative">
-            <h2>Encode the incipit</h2>
+        <section id="encode-the-incipit">
+            <h2>Encode Your First Incipit</h2>
             <p>
-                Start with the <a href="index.html#staff-definitions">staff definition</a>: the clef
-                and any key and time signatures in effect where the excerpt begins. Enter the
-                signature as it applies to the passage; a key signature records the written sharps
-                or flats, while the key or mode is a separate catalog description.
+                In this walkthrough, you’ll encode the two-measure incipit shown below.
             </p>
-            <p>
-                Then enter the notes and rests. For common Western music notation, check the
-                <a href="index.html#octaves">octave</a> of the first note and the
-                <a href="index.html#durations">duration</a> of the first note or rest.
-                In the Plaine and Easie Code, a single octave or duration indication carries forward
-                until changed. Keep the rhythm and pitch clear before adding details such as beaming
-                or ornaments.
-            </p>
-            <p>
-                For transposing instruments, you can encode at written or sounding pitch. Indicate which
-                you used in the incipit note.
-            </p>
+            <div class="notation-example">
+                <script type="application/json">
+                    {
+                        "version": "pe2",
+                        "clef": "G-2",
+                        "keysig": "xF",
+                        "timesig": "3/4",
+                        "data": "'8{GA}4B-/''C'BG/"
+                    }
+                </script>
+                <div class="rendered-notation"></div>
+            </div>
+            <section id="set-up-the-staff">
+                <h3>Set Up the Staff</h3>
+                <p>
+                    Enter the clef and any key and time signatures in effect where the excerpt begins.
+                    If you start partway through the source, look back for the most recent clef, key
+                    signature, and time signature.
+                </p>
+                <ul>
+                    <li>
+                        <strong>Clef:</strong> <strong>Every incipit needs a clef.</strong> The
+                        clef determines where the notes are drawn on the staff. <code>G-2</code>
+                        is a G clef on the second line from the bottom: the usual treble clef.
+                        The hyphen selects modern notation. See the <a href="index.html#clef">clef</a>
+                        specifications for other shapes and positions.
+                    </li>
+                    <li>
+                        <strong>Key signature:</strong> <code>xF</code> means one sharp, on F.
+                        Use <code>x</code> for sharps or <code>b</code> for flats, followed by the
+                        affected uppercase note names in signature order. Record the written
+                        <a href="index.html#key-signature">key signature</a>; the key or mode is a
+                        separate catalog description. See
+                        <a href="#supplied-key-signatures">Supplying a Key Signature</a> if you
+                        add sharps or flats that are absent from the source.
+                    </li>
+                    <li>
+                        <strong>Time signature:</strong> Type <code>3/4</code> for three quarter-note
+                        beats per measure. Use lowercase <code>c</code> for common time and
+                        <code>c/</code> for cut time. See <a href="index.html#time-signature">Time Signature</a>
+                        for other forms.
+                    </li>
+                </ul>
+            </section>
+            <section id="enter-notes-and-rests">
+                <h3>Enter the Notes and Rests</h3>
+                <ol>
+                    <li>
+                        <strong>Start with <code>'8{GA}</code>.</strong> The apostrophe puts G and A
+                        in the octave that begins at middle C. The <code>8</code> makes both notes
+                        eighth notes, and the braces show that they share a beam.
+                    </li>
+                    <li>
+                        <strong>Finish the first measure with <code>4B-/</code>.</strong> The
+                        <code>4</code> changes the duration to a quarter note. The B stays in
+                        the same octave as G and A. The hyphen is a quarter rest because
+                        <code>4</code> is still in effect. The slash is the bar line.
+                    </li>
+                    <li>
+                        <strong>Enter the second measure as <code>''C'BG/</code>.</strong> Two
+                        apostrophes move up to the octave above middle C. The single apostrophe
+                        before B moves back down; G stays in that octave. All three notes are
+                        quarters because the bar line did not change the duration.
+                    </li>
+                </ol>
+                <p>
+                    In ordinary notes and rests, the last duration carries forward until you change it.
+                    The last octave carries forward for notes. If you leave these values out at the start,
+                    the Code begins with quarter-note duration and the octave beginning at middle C.
+                    An octave starts on C and ends on B, so check for a change whenever a melody
+                    moves between B and C. A comma <code>,</code> selects the octave below middle C;
+                    additional commas move the octave lower and additional apostrophes move the octave higher.
+                    See <a href="index.html#octaves">Octaves</a> and
+                    <a href="index.html#durations">Durations</a>.
+                </p>
+                <p>
+                    Use uppercase letters <code>A</code> through <code>G</code> for note names.
+                    Put octave and duration before any accidental, and the accidental immediately
+                    before the note name. For example, <code>'4xF</code> is a quarter-note F-sharp
+                    in the octave of middle C. The notes must be written without spaces.
+                </p>
+                <p>
+                    For a transposing instrument, you can encode at written pitch (as it appears
+                    in the part) or sounding pitch (as it is heard). Record which you used in the
+                    incipit note.
+                </p>
+            </section>
+            <section id="complete-incipit">
+                <h3>Put the Incipit Together</h3>
+                <p>
+                    Put the clef and signatures in their own fields, and join the notes and rests
+                    in the music field. Here are the four values for this passage alongside the
+                    notation preview.
+                </p>
+                <aside class="example" title="Two Measures in Treble Clef">
+                    <table class="simple">
+                        <thead>
+                            <tr><th>Encoded Incipit</th><th>Notation Preview</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="notation-example">
+                                <td class="notation-code">
+                                    <script type="application/json">
+                                        {
+                                            "version": "pe2",
+                                            "clef": "G-2",
+                                            "keysig": "xF",
+                                            "timesig": "3/4",
+                                            "data": "'8{GA}4B-/''C'BG/"
+                                        }
+                                    </script>
+                                    <ul>
+                                        <li><strong>Clef:</strong> <code>G-2</code></li>
+                                        <li><strong>Key signature:</strong> <code>xF</code></li>
+                                        <li><strong>Time signature:</strong> <code>3/4</code></li>
+                                        <li><strong>Music:</strong> <code>'8{GA}4B-/''C'BG/</code></li>
+                                    </ul>
+                                </td>
+                                <td class="notation-result"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </aside>
+            </section>
+            <section id="review-incipit">
+                <h3>Review and Document the Result</h3>
+                <ul>
+                    <li>
+                        Compare the notation preview, if your tool provides one, with the source.
+                        Check the clef and signatures, the first pitch and octave, accidentals,
+                        rhythm, and the start and end of the excerpt. If the preview rejects a sign
+                        you expected to work, check whether the tool supports that Version 2 feature.
+                    </li>
+                    <li>
+                        Check that the catalog identifies the part and movement and that the
+                        passage contains enough music to recognize the work.
+                    </li>
+                    <li>
+                        Use the incipit note, if available, to explain choices that are hard to see
+                        in the code: a later starting point, an unusual sign, or a change from written to
+                        sounding pitch. If a detail cannot be captured in the code, describe it
+                        and add an image of the passage (if your catalog supports it).
+                    </li>
+                </ul>
+            </section>
         </section>
 
-        <section id="specific-guidelines-for-musical-figures" class="informative">
-            <h2>Handle common transcription choices</h2>
+        <section id="specific-guidelines-for-musical-figures">
+            <h2>Specific Musical Features</h2>
             <section id="accidentals">
                 <h3>Accidentals</h3>
                 <p>
-                    Read the sign in context, taking the key signature and preceding accidentals
-                    into account. Choose the <a href="index.html#accidentals">accidental code</a>
-                    that gives the intended pitch. If the distinction matters for someone comparing
-                    the incipit with the source, note the original sign and how you encoded it.
+                    Put <code>x</code> for sharp, <code>b</code> for flat, or <code>n</code> for
+                    natural immediately before the note name. Use <code>xx</code> for a double sharp
+                    and <code>bb</code> for a double flat. You can leave the accidental off when
+                    the key signature already gives the intended pitch.
                 </p>
-                <aside class="example" title="A Sharp Sign Used to Cancel a Flat">
+                <p>
+                    In modern notation, an accidental carries through the measure for the same note
+                    name and octave. With no key signature, <code>xFF/F</code> gives two F-sharps
+                    followed by F-natural in the next measure. A note tied over the bar line keeps
+                    its pitch; a later untied note follows the key signature unless you give it a
+                    new accidental. See the <a href="#accidentals-across-a-tie">worked tie example</a>
+                    or the specification’s <a href="index.html#accidentals">Accidentals</a> section.
+                </p>
+                <aside class="note" title="A Sharp Sign Used to Cancel a Flat">
                     <p>
                         Some sources use a sharp sign where modern notation uses a natural. For example, if
                         the key signature has B-flat and a sharp sign before B cancels the flat, encode that
                         note as <code>nB</code>. In Plaine and Easie, <code>xB</code> would indicate B-sharp.
+                        If the original sign matters for comparison with the source, describe it in an
+                        incipit note.
                     </p>
                 </aside>
+            </section>
+            <section id="rhythm-and-grouping">
+                <h3>Dots, Ties, Beams, and Tuplets</h3>
+                <dl>
+                    <dt><a href="index.html#durations">Dotted Notes and Rests</a></dt>
+                    <dd>
+                        Put a period immediately after the duration number: <code>4.C</code> is a
+                        dotted quarter-note C and <code>4.-</code> is a dotted quarter rest.
+                        Change the duration to <code>4</code> when you return to undotted quarters.
+                    </dd>
+                    <dt><a href="index.html#ties">Ties</a></dt>
+                    <dd>
+                        Use an underscore for the tied continuation of the same note.
+                        In <code>4C/8_</code>, the quarter-note C is tied across the bar line
+                        to an eighth-note C. The underscore stands for the second note, so
+                        there is no second <code>C</code>.
+                    </dd>
+                    <dt><a href="index.html#beams">Beams</a></dt>
+                    <dd>
+                        Surround notes that share a beam with braces. In <code>8{CD}</code>,
+                        both C and D are eighth notes under the same beam.
+                    </dd>
+                    <dt><a href="index.html#tuplets">Tuplets</a></dt>
+                    <dd>
+                        Put the notes in parentheses: <code>(8CDE)</code> is a triplet of
+                        eighth notes. A triplet is the default. See the full rules when you
+                        need to specify another number or the total time occupied by the group.
+                    </dd>
+                </dl>
             </section>
             <section id="chords">
                 <h3>Chords</h3>
@@ -186,36 +381,71 @@
                     If a single melodic line is enough to recognize the passage, encode that line.
                     Include a chord when the notes sounding together help identify the music.
                 </p>
+                <p>
+                    For a <a href="index.html#chords">chord</a> in modern notation, put the notes
+                    between <code>^</code> and <code>&gt;</code>, preferably from lowest to highest.
+                    <code>4^CEG&gt;</code> is a quarter-note C–E–G chord. The one duration before the
+                    opening sign applies to every note in the chord.
+                </p>
+            </section>
+            <section id="ornaments-and-pauses">
+                <h3>Trills, Fermatas, and Grace Notes</h3>
+                <ul>
+                    <li>Add <code>t</code> after the note name for a <a href="index.html#trills">trill</a>: <code>Ct</code>.</li>
+                    <li>
+                        Add <code>p</code> after a note or rest for a
+                        <a href="index.html#fermatas">fermata</a>: <code>Cp</code> or
+                        <code>-p</code>. When there is also a trill, put it first: <code>Ctp</code>.
+                    </li>
+                    <li>
+                        Put <code>g</code> before a single <a href="index.html#grace-notes">grace note</a>
+                        or <code>gs</code> if the stem is slashed. In <code>gsCD</code>, the
+                        slashed grace-note C ornaments D. Use <code>gg</code> and <code>r</code>
+                        to enclose a group of grace notes: <code>ggCDrE</code> gives C and D
+                        as grace notes before E. Grace notes start with their own default
+                        duration of an eighth note.
+                    </li>
+                </ul>
+            </section>
+            <section id="bar-lines">
+                <h3>Bar Lines</h3>
+                <p>
+                    Use <code>/</code> for a single bar line and <code>//</code> for a double bar
+                    line. A colon shows the side with repeat dots: <code>//:</code> begins a
+                    repeat and <code>://</code> ends one. See
+                    <a href="index.html#bar-lines">Bar Lines</a>.
+                </p>
             </section>
             <section id="measure-rests">
                 <h3>Measure Rests</h3>
                 <p>
-                    In common Western music notation, a
-                    <a href="index.html#measure-rests">measure rest</a> at the start of an incipit
-                    can record written rests or count measures you skipped to reach the passage.
-                    For example, <code>=3/</code> can stand for three measures of rest or three skipped
-                    measures. If you skip music, explain that in the incipit note: the code gives the
-                    count but does not distinguish the two uses.
+                    Use <code>-</code> for a rest with a specific duration, such as <code>4-</code>
+                    for a quarter rest. In modern notation, use <code>=/</code> for one full
+                    measure of rest or <code>=3/</code> for three. End a
+                    <a href="index.html#measure-rests">measure rest</a> with a bar line, and put
+                    a bar line before it when it comes after other music.
+                </p>
+                <p>
+                    A measure rest at the start can also indicate
+                    <a href="#choose-a-passage">measures skipped before the melody</a>.
                 </p>
             </section>
-            <section id="neume-and-mensural-notation">
-                <h3>Neume and Mensural Notation</h3>
+            <section id="staff-changes">
+                <h3>Changes of Clef, Key, or Time Signature</h3>
                 <p>
-                    Choose the notation system that best captures how pitch and rhythm are expressed
-                    in the source. The <a href="index.html#clef">clef declaration</a> sets the system:
-                    its separator is <code>*</code> for mensural notation and <code>:</code> for
-                    neume notation.
-                </p>
-                <p>
-                    This choice affects the available symbols. For example, neume notation does not
-                    use explicit note durations. Mensural notation uses
-                    <a href="index.html#time-signature">mensuration signs or numeric indications</a>
-                    and generally does without bar lines. See the
-                    <a href="index.html#notation-type-feature-matrix">feature matrix</a> for a comparison.
+                    If a change occurs inside your excerpt, mark it at that point in the music.
+                    Start a new clef with <code>%</code>, a new key signature with <code>$</code>,
+                    or a new time signature with <code>@</code>. For example, <code>/@2/4 4CD</code>
+                    changes to 2/4 after a bar line. If more than one change happens at the same
+                    point in the music, write their codes back to back, with no spaces between them.
+                    Then put one space before the music resumes. For example,
+                    <code>/$bB@2/4 4CD</code> changes the key signature to one flat and the time
+                    signature to 2/4 at the same bar line.
+                    See <a href="index.html#changes-to-staff-definitions">Changes to Staff Definitions</a>.
                 </p>
             </section>
             <section id="tremolo-slash">
-                <h3>Tremolos and other shorthand</h3>
+                <h3>Tremolos and Other Shorthand</h3>
                 <p>
                     When a tremolo or slash stands for repeated notes, encode the notes and
                     durations it represents. You can write them out or use a
@@ -253,15 +483,14 @@
                 </aside>
             </section>
         </section>
-        <section id="shortcuts" class="informative">
-            <h2>Use shortcuts for repeated music</h2>
+        <section id="shortcuts">
+            <h2>Use Shortcuts for Repeated Music</h2>
             <p>
-                A shortcut saves typing when notes, measures, or rhythms recur. Choose one based on
-                what stays the same. If the shortcut makes the incipit harder to check against the
-                source, write the passage out.
+                A shortcut saves typing when notes, measures, or rhythms recur. If the shortcut makes
+                the incipit harder to check against the source, it is better to write the passage out.
             </p>
             <section id="repeated-figures">
-                <h3>Repeat a figure</h3>
+                <h3>Repeat a Figure</h3>
                 <p>
                     If the same figure occurs several times in a row, put it between
                     <code>!</code> marks and add one lowercase <code>f</code> for each
@@ -278,10 +507,11 @@
                 </aside>
             </section>
             <section id="repeated-measures">
-                <h3>Repeat a whole measure</h3>
+                <h3>Repeat a Whole Measure</h3>
                 <p>
                     To copy the preceding complete measure, put a lowercase <code>i</code>
                     between two bar lines. Each <code>i</code> repeats one full measure.
+                    See <a href="index.html#measure-repeat">Measure Repeat</a>.
                 </p>
                 <aside class="example" title="Play the same measure three times">
                     <p>
@@ -291,7 +521,7 @@
                 </aside>
             </section>
             <section id="repeated-rhythms">
-                <h3>Repeat a rhythm with different pitches</h3>
+                <h3>Repeat a Rhythm With Different Pitches</h3>
                 <p>
                     If only the rhythm repeats, use a
                     <a href="index.html#duration-patterns">duration pattern</a>. Write the
@@ -306,28 +536,286 @@
                 </aside>
             </section>
         </section>
-        <section id="check-the-incipit" class="informative">
-            <h2>Check and document the result</h2>
-            <ul>
-                <li>
-                    If your tool offers a notation preview, compare it with the source. Check the
-                    first pitch and octave, accidentals, rhythm, and where the excerpt starts and ends.
-                </li>
-                <li>
-                    Check that the catalog identifies the part and movement, and that the encoded
-                    passage contains enough music to recognize.
-                </li>
-                <li>
-                    If the code cannot capture a detail that matters, transcribe the passage as
-                    closely as you can and explain the difference in an incipit note. Add an image
-                    of the relevant passage if your catalog supports it and seeing the notation
-                    would help.
-                </li>
-            </ul>
+        <section id="neume-and-mensural-notation">
+            <h2>Encode Mensural Notation and Neumes</h2>
+            <p>
+                The middle character of the <a href="index.html#clef">clef code</a> selects the
+                notation system for the incipit. Use <code>*</code> for mensural notation and <code>:</code>
+                for neume notation. The different notation systems cannot be mixed in the same incipit. Some
+                signs work differently in these systems. See the
+                Specification's <a href="index.html#notation-type-feature-matrix">feature matrix</a> for a comparison.
+            </p>
+            <section id="mensural-notation">
+                <h3>Mensural Notation</h3>
+                <p>
+                    Start with the clef and line, as in <code>C*3</code> for a mensural C clef
+                    on the third line. Record any mensuration sign in the time signature field.
+                    For example, <code>o.</code> represents a circle with a dot. Other forms,
+                    including cut signs and numerals, are listed under
+                    <a href="index.html#time-signature">Time Signature</a>.
+                </p>
+                <p>
+                    Use the mensural column of the <a href="index.html#durations">duration table</a>:
+                    <code>2</code> is a minim and <code>4</code> is a semiminim. In this example,
+                    C and D are minims and E and F are semiminims. Mensural excerpts generally
+                    have no bar lines.
+                </p>
+                <p>
+                    When the notation joins notes in a <a href="index.html#ligatures">ligature</a>,
+                    put <code>u</code> between them: <code>2CuD</code> joins C and D as minims.
+                </p>
+            </section>
+            <section id="neume-notation">
+                <h3>Neume Notation</h3>
+                <p>
+                    Use a clef such as <code>C:3</code> for a C clef on the third line. Enter the
+                    pitches without note durations and leave the time signature out.
+                </p>
+                <p>
+                    Here, <code>u</code> groups C and D, <code>4-</code> marks a division
+                    after D, and <code>1-</code> marks the final division after F. The numbers select
+                    <a href="index.html#neume-divisions">division signs</a>; they do not give
+                    the length of a rest.
+                </p>
+            </section>
+            <p>
+                In both systems, an <a href="index.html#accidentals">accidental</a> applies
+                to immediately following notes of the same name and octave until a different
+                pitch or a new accidental intervenes. If the pitch returns later and still
+                needs the accidental, write it again.
+            </p>
         </section>
-        <section id="further-reading" class="informative">
-            <h2>Further reading</h2>
+        <section id="complex-passages-and-editorial-choices">
+            <h2>Complex Passages and Editorial Choices</h2>
+            <p>
+                These examples show how to carry musical information into an excerpt and how to
+                record choices that would otherwise be hard to see in the code.
+            </p>
+            <section id="accidentals-across-a-tie">
+                <h3>Carrying an Accidental Across a Tie</h3>
+                <p>
+                    In 2/4 with no key signature, suppose the last note of the first measure is
+                    F-sharp, tied to the first note of the next measure. In <code>'4AxF/_F/</code>,
+                    the <code>_</code> is the tied F-sharp. The following <code>F</code> is a new
+                    note and sounds F-natural.
+                </p>
+                <p>
+                    If that new note should also sound F-sharp, write <code>'4AxF/_xF/</code>.
+                    The sharp carries across the bar line for the tied note only, so the new
+                    F-sharp needs its own <code>x</code>. See <a href="index.html#ties">Ties</a>
+                    and <a href="index.html#accidentals">Accidentals</a>.
+                </p>
+            </section>
+            <section id="supplied-key-signatures">
+                <h3>Supplying a Key Signature</h3>
+                <p>
+                    If you supply part or all of a <a href="index.html#key-signature">key signature</a>,
+                    use square brackets in the <code>keysig</code> field to show which signs
+                    come from your transcription.
+                </p>
+                <ul>
+                    <li>
+                        Use <code>"keysig": "bB[EA]"</code> if the source gives B-flat and you
+                        supply E-flat and A-flat. Only the added note letters are bracketed.
+                    </li>
+                    <li>
+                        Use <code>"keysig": "[bBEA]"</code> if the source has no key signature
+                        and you supply all three flats. The brackets include the <code>b</code>.
+                    </li>
+                </ul>
+                <p>
+                    In both cases the encoded signature has three flats. The brackets preserve
+                    the distinction between what the source shows and what you supplied.
+                    If the reason for the addition matters for comparing sources, explain it
+                    in an incipit note.
+                </p>
+            </section>
+        </section>
+
+        <section id="quick-reference">
+            <h2>Quick Reference</h2>
+            <p>
+                Use this table to look up the characters used to encode music, including clefs
+                and signatures. Some characters do different jobs depending on where they appear.
+                For example, <code>-</code> selects modern notation in a clef code, marks a rest
+                in modern or mensural music, and marks a division in neumes.
+            </p>
+            <table class="simple">
+                <thead>
+                    <tr>
+                        <th scope="col">To Encode</th>
+                        <th scope="col">Characters</th>
+                        <th scope="col">How to Use Them</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">
+                            <a href="#set-up-the-staff">Clef Shape</a>
+                        </th>
+                        <td><code>G</code>, <code>g</code>, <code>C</code>, <code>F</code></td>
+                        <td>The first character gives the shape. In <code>G-2</code>,
+                            <code>G</code> is a G clef. Lowercase <code>g</code> is an octave G clef.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clef Notation Type</th>
+                        <td><code>-</code>, <code>*</code>, <code>:</code></td>
+                        <td>The middle character selects the notation: <code>-</code> for modern
+                            notation, <code>*</code> for mensural notation, and <code>:</code> for neumes.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clef Staff Line</th>
+                        <td><code>1</code>–<code>5</code></td>
+                        <td>The last character gives the staff line, counted from the bottom.
+                            In <code>G-2</code>, <code>2</code> places the G clef on the second line.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#key-signature">Key Signature</a></th>
+                        <td><code>x</code>, <code>b</code>, <code>n</code>, <code>A</code>–<code>G</code></td>
+                        <td><code>xFC</code> gives F-sharp and C-sharp; <code>bB</code> gives B-flat.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Supplied Clef or <a href="#supplied-key-signatures">Key Signature</a></th>
+                        <td><code>[</code>, <code>]</code></td>
+                        <td>Enclose what the transcriber supplied. <code>[G-2]</code> marks a supplied
+                            clef; in <code>bB[EA]</code>, only E-flat and A-flat were added.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#time-signature">Time Signature or Mensuration</a></th>
+                        <td><code>0</code>–<code>9</code>, <code>/</code>, <code>c</code>, <code>o</code>,
+                            <code>.</code>, <code>|</code></td>
+                        <td><code>3/4</code> is a numeric signature; <code>c</code> is common time
+                            and <code>c/</code> is cut time in modern notation. <code>3/4|2/4</code>
+                            alternates two signatures. In mensural notation, <code>o.</code> is a
+                            circle with a dot.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#enter-notes-and-rests">Note Name and Octave</a></th>
+                        <td><code>A</code>–<code>G</code>, <code>'</code>, <code>,</code></td>
+                        <td>Use uppercase note names. <code>'C</code> is middle C, <code>''C</code>
+                            is an octave higher, and <code>,C</code> is an octave lower.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#accidentals">Accidentals</a></th>
+                        <td><code>x</code>, <code>xx</code>, <code>b</code>, <code>bb</code>, <code>n</code></td>
+                        <td>Sharp, double sharp, flat, double flat, and natural. Put the sign
+                            immediately before the note name, as in <code>xF</code>.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#durations">Duration</a></th>
+                        <td><code>0</code>–<code>9</code></td>
+                        <td>In modern notation, <code>0</code> is a longa, <code>9</code> a breve,
+                            and <code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>,
+                            <code>6</code>, <code>3</code>, <code>5</code>, and <code>7</code> are
+                            whole through 128th notes, in order. Mensural notation uses a different
+                            mapping; neumes have no encoded durations.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#rhythm-and-grouping">Dotted Duration</a></th>
+                        <td><code>.</code></td>
+                        <td>In modern notation, put each dot after the number: <code>4.C</code>
+                            is a dotted quarter-note C.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#single-rests">Rests</a></th>
+                        <td><code>-</code> (hyphen)</td>
+                        <td><code>4-</code> is a quarter rest in modern notation.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#measure-rests">Measure Rest</a></th>
+                        <td><code>=</code>, optional count</td>
+                        <td><code>=/</code> is one measure of rest; <code>=3/</code> is three.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#rhythm-and-grouping">Tie</a></th>
+                        <td><code>_</code> (underscore)</td>
+                        <td><code>4C/8_</code> ties a quarter-note C across a bar line to an eighth-note C.
+                            The underscore also stands for the second note or chord.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#rhythm-and-grouping">Beam</a></th>
+                        <td><code>{</code>, <code>}</code></td>
+                        <td><code>8{CD}</code> puts two eighth notes under the same beam.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#tuplets">Tuplet</a></th>
+                        <td><code>(</code>, <code>)</code>, <code>;</code>, <code>:</code></td>
+                        <td><code>(8CDE)</code> is an eighth-note triplet. Semicolons separate
+                            the notes from an optional total duration or tuplet number, as in
+                            <code>(8;6ABC;3)</code>. A colon separates the numbers in a ratio such
+                            as <code>5:4</code>.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#chords">Chord</a></th>
+                        <td><code>^</code>, <code>&gt;</code></td>
+                        <td><code>4^CEG&gt;</code> is a quarter-note C–E–G chord.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#ornaments-and-pauses">Trill and Fermata</a></th>
+                        <td><code>t</code>, <code>p</code></td>
+                        <td><code>Ct</code> gives C a trill; <code>Cp</code> gives it a fermata.
+                            Use <code>Ctp</code> for both.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#ornaments-and-pauses">Grace Notes</a></th>
+                        <td><code>g</code>, <code>gg</code>, <code>r</code>, <code>s</code></td>
+                        <td><code>gCD</code> adds a grace note before D. <code>ggCDrE</code> adds
+                            two before E. Put <code>s</code> immediately after <code>g</code> or
+                            <code>gg</code> for a slash.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#bar-lines">Bar Lines</a></th>
+                        <td><code>/</code>, <code>//</code>, <code>//:</code>, <code>://</code>, <code>://:</code></td>
+                        <td>Single and double bar lines, then repeat dots on the right, left, or both sides.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#staff-changes">Inline Staff Changes</a></th>
+                        <td><code>%</code>, <code>$</code>, <code>@</code>, space</td>
+                        <td>Introduce a clef, key signature, or time signature change, respectively.
+                            Put one space after the last change before the music resumes.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#repeated-figures">Repeated Group</a></th>
+                        <td><code>!</code>, <code>f</code></td>
+                        <td><code>!AB!f</code> writes A and B once and adds one copy.
+                            Each additional <code>f</code> adds another copy.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#repeated-measures">Repeated Measure</a></th>
+                        <td><code>i</code></td>
+                        <td><code>/i/</code> copies the preceding measure.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="#repeated-rhythms">Duration Pattern</a></th>
+                        <td>Consecutive duration values</td>
+                        <td><code>8.6ABCD</code> alternates dotted eighth and sixteenth notes.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#ligatures">Ligature</a></th>
+                        <td><code>u</code></td>
+                        <td><code>CuD</code> joins C and D in mensural or neume notation.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><a href="index.html#neume-divisions">Neume Division</a></th>
+                        <td><code>-</code> or <code>8-</code>, <code>4-</code>, <code>2-</code>, <code>1-</code></td>
+                        <td>These select the small, minor, major, and final division, respectively.
+                            The numbers do not give durations.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                See the specification’s <a href="index.html#code-character-overview">Code Character Overview</a>
+                for links to the exact rules, and the <a href="index.html#notation-type-feature-matrix">feature matrix</a>
+                to check which features each notation type supports.
+            </p>
+        </section>
+        <section id="further-reading">
+            <h2>Further Reading</h2>
             <ul>
+                <li>
+                    <a href="https://guidelines.rism.info/masks.html#incipit">RISM Cataloging Guidelines:
+                    Incipits</a>, including guidance on how to record musical incipits in RISM.
+                </li>
                 <li>
                     Barry S. Brook and Murray Gould,
                     <a href="https://www.jstor.org/stable/23504533">“Notating Music with Ordinary Typewriter
